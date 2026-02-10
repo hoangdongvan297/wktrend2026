@@ -1,0 +1,46 @@
+[
+  {
+    "name": "TikTok Key 2",
+    "key": "tiktok_456",
+    "provider": "tiktok",
+    "quotaLimit": 10000,
+    "quotaUsed": 0,
+    "isActive": true,
+    "createdAt": "2026-02-09T09:54:23.676Z",
+    "updatedAt": "2026-02-09T09:54:23.676Z",
+    "_id": "1770630863678"
+  },
+  {
+    "name": "Spotify Key 1",
+    "key": "spotify_123",
+    "provider": "spotify",
+    "quotaLimit": 10000,
+    "quotaUsed": 0,
+    "isActive": true,
+    "createdAt": "2026-02-09T09:53:54.363Z",
+    "updatedAt": "2026-02-09T09:53:54.363Z",
+    "_id": "1770630834364"
+  },
+  {
+    "name": "TikTok Key 1",
+    "key": "tiktok_123",
+    "provider": "tiktok",
+    "quotaLimit": 10000,
+    "quotaUsed": 0,
+    "isActive": true,
+    "createdAt": "2026-02-09T09:53:43.648Z",
+    "updatedAt": "2026-02-09T09:53:43.648Z",
+    "_id": "1770630823659"
+  },
+  {
+    "name": "API Key 1",
+    "key": "AIzaSyCj4yt76cSV3hAr6IXdYVprLFUaNhMmbW4",
+    "provider": "youtube",
+    "quotaLimit": 10000,
+    "quotaUsed": 0,
+    "isActive": true,
+    "createdAt": "2026-02-09T12:00:00.000Z",
+    "updatedAt": "2026-02-09T12:00:00.000Z",
+    "_id": "apikey_1"
+  }
+]
