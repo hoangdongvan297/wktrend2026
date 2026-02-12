@@ -1,9 +1,9 @@
 'use client';
 
-import { useParams } from 'next/navigation';
-import { useQuery } from '@tanstack/react-query'; // Assuming react-query is used, or use useEffect
+
 import { useState, useEffect } from 'react';
 import VideoCard from '@/components/VideoCard';
+import AdUnit from '@/components/AdUnit';
 import { getVelocityVideosAction } from '@/app/actions/video-actions';
 import { Zap, TrendingUp, Clock, AlertCircle, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -71,21 +71,29 @@ export default function VelocityClientContent({ countryCode }: { countryCode: st
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-10 gap-x-6">
             {videos?.map((video: any, index: number) => (
-                <div key={video.id} className="relative group">
-                    {/* Velocity Badge Overlay */}
-                    <div className="absolute top-2 right-2 z-20 flex flex-col items-end gap-1">
-                        <div className={`px-2 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/10 shadow-xl ${getVelocityColor(video.velocityScore)} font-bold text-xs flex items-center gap-1`}>
-                            <Zap className="w-3 h-3 fill-current" />
-                            <span>{Math.round(video.velocityScore)}/h</span>
+                <>
+                    {/* Insert Ad after 4th item (index 3) */}
+                    {index === 4 && (
+                        <div className="col-span-full py-6">
+                            <AdUnit slot="article" className="max-w-4xl mx-auto" />
                         </div>
-                    </div>
+                    )}
+                    <div key={video.id} className="relative group">
+                        {/* Velocity Badge Overlay */}
+                        <div className="absolute top-2 right-2 z-20 flex flex-col items-end gap-1">
+                            <div className={`px-2 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/10 shadow-xl ${getVelocityColor(video.velocityScore)} font-bold text-xs flex items-center gap-1`}>
+                                <Zap className="w-3 h-3 fill-current" />
+                                <span>{Math.round(video.velocityScore)}/h</span>
+                            </div>
+                        </div>
 
-                    <VideoCard
-                        video={video}
-                        rank={index + 1}
-                        region={countryCode}
-                    />
-                </div>
+                        <VideoCard
+                            video={video}
+                            rank={index + 1}
+                            region={countryCode}
+                        />
+                    </div>
+                </>
             ))}
         </div>
     );

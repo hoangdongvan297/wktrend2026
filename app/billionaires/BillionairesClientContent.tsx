@@ -6,27 +6,40 @@ import { Globe, Search, Filter, TrendingUp, DollarSign } from 'lucide-react';
 import { getBillionaires, getAvailableCountries, type Billionaire } from '@/app/actions/billionaires-actions';
 import BillionaireCard from '@/components/BillionaireCard';
 import BillionaireCountrySelector from '@/components/BillionaireCountrySelector';
+import AdUnit from '@/components/AdUnit';
 
-export default function BillionairesClientContent() {
-    const [billionaires, setBillionaires] = useState<Billionaire[]>([]);
+interface ClientProps {
+    initialData: Billionaire[];
+}
+
+export default function BillionairesClientContent({ initialData }: ClientProps) {
+    const [billionaires, setBillionaires] = useState<Billionaire[]>(initialData);
     const [countries, setCountries] = useState<string[]>([]);
     const [selectedCountry, setSelectedCountry] = useState('World');
     const [searchQuery, setSearchQuery] = useState('');
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
 
     const [visibleCount, setVisibleCount] = useState(20);
 
     useEffect(() => {
+        async function loadCountries() {
+            const countryList = await getAvailableCountries();
+            setCountries(countryList);
+        }
+        loadCountries();
+    }, []);
+
+    useEffect(() => {
+        if (selectedCountry === 'World' && initialData.length > 0 && billionaires.length === initialData.length && billionaires[0].name === initialData[0].name) {
+            return;
+        }
+
         async function loadData() {
             setLoading(true);
-            const [data, countryList] = await Promise.all([
-                getBillionaires(selectedCountry),
-                getAvailableCountries()
-            ]);
+            const data = await getBillionaires(selectedCountry);
             setBillionaires(data);
-            setCountries(countryList);
             setLoading(false);
-            setVisibleCount(20); // Reset visible count on new data load
+            setVisibleCount(20);
         }
         loadData();
     }, [selectedCountry]);
@@ -134,12 +147,20 @@ export default function BillionairesClientContent() {
                                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
                             >
                                 {visibleBillionaires.map((b, index) => (
-                                    <BillionaireCard
-                                        key={`${b.rank}-${b.name}`}
-                                        billionaire={b}
-                                        // Reset delay logic: modulo 20 so new batches start fast
-                                        delay={(index % 20) * 0.05}
-                                    />
+                                    <>
+                                        {/* Insert Ad after 6th item (index 5) - end of 2nd row on large screens */}
+                                        {index === 6 && (
+                                            <div className="col-span-full py-8">
+                                                <AdUnit slot="article" className="max-w-4xl mx-auto" />
+                                            </div>
+                                        )}
+                                        <BillionaireCard
+                                            key={`${b.rank}-${b.name}`}
+                                            billionaire={b}
+                                            // Reset delay logic: modulo 20 so new batches start fast
+                                            delay={(index % 20) * 0.05}
+                                        />
+                                    </>
                                 ))}
                             </motion.div>
 

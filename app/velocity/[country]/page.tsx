@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getSetting } from '@/lib/cms';
 import { COUNTRIES } from '@/lib/constants';
 import VelocityClientContent from './VelocityClientContent';
+import AdUnit from '@/components/AdUnit';
 
 interface Props {
     params: Promise<{ country: string }>;
@@ -66,6 +67,9 @@ export default async function SectionVelocityPage({ params }: Props) {
             </div>
 
             <main className="container-custom">
+                <div className="mb-12">
+                    <AdUnit slot="header" />
+                </div>
                 <VelocityClientContent countryCode={countryCode} />
             </main>
         </div>

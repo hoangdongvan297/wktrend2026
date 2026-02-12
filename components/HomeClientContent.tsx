@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import VideoCard from '@/components/VideoCard';
 import CategoryBar from '@/components/CategoryBar';
+import AdUnit from '@/components/AdUnit';
 import { getTrendingVideosAction } from '@/app/actions/video-actions';
 import { Loader2, AlertCircle } from 'lucide-react';
+import { SUPPORTED_REGIONS } from '@/config/regions';
 
 export default function HomeClientContent() {
     const [region, setRegion] = useState('US');
@@ -15,15 +17,42 @@ export default function HomeClientContent() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    // Sync with Header's country selector
+
+    // Sync with Header's country selector & Auto-detect location
     useEffect(() => {
-        // Load saved country from localStorage
         const saved = localStorage.getItem('selectedCountry');
         if (saved) {
             setRegion(saved);
+        } else {
+            // No saved preference, try to detect location
+            fetch('https://ipapi.co/json/')
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.country_code) {
+                        const detectedCode = data.country_code.toUpperCase();
+                        const isSupported = SUPPORTED_REGIONS.some(r => r.code === detectedCode);
+
+                        if (isSupported) {
+                            console.log(`📍 Auto-detected supported region: ${detectedCode}`);
+                            setRegion(detectedCode);
+                            localStorage.setItem('selectedCountry', detectedCode);
+
+                            // Dispatch event to update Header
+                            window.dispatchEvent(new CustomEvent('countryChanged', { detail: detectedCode }));
+                        } else {
+                            console.log(`📍 Detected region ${detectedCode} not supported. Defaulting to US.`);
+                            // Optionally save 'US' to avoid checking again, or leave it to re-check next time
+                            // Saving 'US' ensures we don't spam the API on every reload
+                            localStorage.setItem('selectedCountry', 'US');
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.warn('⚠️ Geolocation detection failed:', err);
+                    // Silently fail to default 'US'
+                });
         }
 
-        // Listen for country changes from Header
         const handleCountryChange = (e: any) => {
             setRegion(e.detail);
         };
@@ -68,10 +97,15 @@ export default function HomeClientContent() {
 
                 {/* Status Line */}
                 <div className="mb-16 flex items-center justify-between">
-                    <h2 className="text-3xl font-extrabold flex items-center gap-2 text-gradient-primary tracking-tight">
+                    <h1 className="text-3xl font-extrabold flex items-center gap-2 text-gradient-primary tracking-tight">
                         🔥 Trending Now
                         {category !== '0' && <span className="text-gray-400 text-lg font-medium ml-2 tracking-normal">in {category === '10' ? 'Music' : category === '20' ? 'Gaming' : 'Category'}</span>}
-                    </h2>
+                    </h1>
+                </div>
+
+                {/* Header Ad Slot */}
+                <div className="mb-12">
+                    <AdUnit slot="header" />
                 </div>
 
                 {/* Content */}
@@ -130,6 +164,13 @@ export default function HomeClientContent() {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-12 gap-x-6">
+                            {/* Insert Inline Ad after 4th item (first row on desktop) */}
+                            {videos.length > 0 && (
+                                <div className="col-span-full mb-8">
+                                    <AdUnit slot="article" className="max-w-4xl mx-auto" />
+                                </div>
+                            )}
+
                             {videos.map((video, index) => (
                                 <VideoCard
                                     key={typeof video.id === 'string' ? video.id : video.id?.videoId}

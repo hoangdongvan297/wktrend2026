@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { TrendingUp, Github, Twitter, Mail, Youtube, Music2, Instagram, Send, Globe, Shield, FileText, LucideIcon } from 'lucide-react';
+import { TrendingUp, Github, Twitter, Mail, Youtube, Music2, Instagram, Send, Globe, Shield, FileText, LucideIcon, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const iconMap: Record<string, LucideIcon> = {
@@ -122,6 +122,30 @@ export default function Footer({
                             <p className="text-[10px] text-gray-400 dark:text-white/20 mt-3 font-medium">
                                 Get weekly trending reports directly.
                             </p>
+                        </div>
+
+                        {/* Donate Column */}
+                        <div className="lg:col-span-1">
+                            <h4 className="text-sm font-black uppercase tracking-widest text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                                <Heart className="w-4 h-4 text-red-500 fill-current" />
+                                Donate
+                            </h4>
+                            <div className="bg-white p-2 rounded-2xl shadow-lg border border-gray-100 dark:border-white/10 dark:bg-white/5 inline-block group hover:scale-105 transition-transform duration-300">
+                                <img
+                                    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://paypal.me/VanDongH"
+                                    alt="Donate via PayPal"
+                                    className="w-32 h-32 rounded-xl"
+                                />
+                            </div>
+                            <a
+                                href="https://paypal.me/VanDongH"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[11px] text-gray-500 dark:text-white/40 font-bold mt-3 block hover:text-blue-500 transition-colors flex items-center gap-1"
+                            >
+                                paypal.me/VanDongH
+                                <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                            </a>
                         </div>
                     </div>
 

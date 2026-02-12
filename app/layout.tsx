@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import { defaultMetadata, generateOrganizationSchema } from "@/lib/metadata";
 import StructuredData from "@/components/StructuredData";
+import AdSenseScript from "@/components/AdSenseScript";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -55,6 +56,12 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://i.ytimg.com" />
+        <link rel="preconnect" href="https://yt3.ggpht.com" />
+        <link rel="preconnect" href="https://p16-sign-va.tiktokcdn.com" />
+        <AdSenseScript />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
         <StructuredData data={generateOrganizationSchema()} />
         <Header menuItems={headerMenu} title={siteTitle} tagline={siteTagline} />

@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { getSetting } from '@/lib/cms';
 import TikTokClientContent from './TikTokClientContent';
+import AdUnit from '@/components/AdUnit';
 
 export async function generateMetadata(): Promise<Metadata> {
     const title = await getSetting('seo_tiktok_title', 'TikTok Trending Videos, Music & Hashtags | TrendzWorld');
@@ -18,5 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function TikTokPage() {
-    return <TikTokClientContent />;
+    return (
+        <div className="min-h-screen">
+            <div className="container-custom pt-32 mb-8">
+                <AdUnit slot="header" />
+            </div>
+            <TikTokClientContent />
+        </div>
+    );
 }

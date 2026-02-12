@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Key, FileText, LogOut, Menu, X, Settings, Palette, Image } from 'lucide-react';
+import { LayoutDashboard, Key, FileText, LogOut, Menu, X, Settings, Palette, Image, DollarSign } from 'lucide-react';
 import { useState } from 'react';
 
 export default function AdminNav() {
@@ -35,6 +35,11 @@ export default function AdminNav() {
             name: 'API Keys',
             href: '/admin/api-keys',
             icon: Key,
+        },
+        {
+            name: 'Ads',
+            href: '/admin/ads',
+            icon: DollarSign,
         },
         {
             name: 'Settings',

@@ -243,3 +243,75 @@ export function generateArticleSchema({
         },
     };
 }
+
+/**
+ * Generate WebSite structured data (with Search Box)
+ */
+export function generateWebSiteSchema() {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: siteName,
+        url: siteUrl,
+        potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+                '@type': 'EntryPoint',
+                urlTemplate: `${siteUrl}/search?q={search_term_string}`
+            },
+            'query-input': 'required name=search_term_string'
+        }
+    };
+}
+
+/**
+ * Generate Person structured data (for Billionaires)
+ */
+export function generatePersonSchema({
+    name,
+    image,
+    jobTitle,
+    description,
+    netWorth,
+    nationality
+}: {
+    name: string;
+    image?: string;
+    jobTitle?: string;
+    description?: string;
+    netWorth?: string;
+    nationality?: string;
+}) {
+    return {
+        '@type': 'Person',
+        name,
+        image,
+        jobTitle,
+        description,
+        netWorth: netWorth ? {
+            '@type': 'MonetaryAmount',
+            currency: 'USD',
+            value: netWorth
+        } : undefined,
+        nationality: nationality ? {
+            '@type': 'Country',
+            name: nationality
+        } : undefined
+    };
+}
+
+/**
+ * Generate ItemList structured data (for Lists/Rankings)
+ */
+export function generateItemListSchema(items: any[], name: string) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name,
+        itemListElement: items.map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: item
+        }))
+    };
+}

@@ -5,6 +5,7 @@ import { Metadata } from 'next';
 import StructuredData from '@/components/StructuredData';
 import { generateArticleMetadata, generateArticleSchema, generateBreadcrumbSchema } from '@/lib/metadata';
 import { getArticleBySlugAction, getRelatedArticlesAction } from '@/app/actions/blog-actions';
+import AdUnit from '@/components/AdUnit';
 
 // Generate metadata for SEO
 export async function generateMetadata({
@@ -73,6 +74,11 @@ export default async function BlogArticlePage({
 
             <main className="relative z-10 pt-10">
                 <div className="container-custom">
+                    {/* Header Ad */}
+                    <div className="mb-8">
+                        <AdUnit slot="header" />
+                    </div>
+
                     <Link
                         href="/blog"
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/50 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm font-bold text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white transition-all mb-10 backdrop-blur-md"
@@ -148,6 +154,11 @@ export default async function BlogArticlePage({
                                             .replace(/^(.+)$/gm, '<p class="mb-4">$1</p>'),
                                     }}
                                 />
+                            </div>
+
+                            {/* Article Bottom Ad */}
+                            <div className="my-8">
+                                <AdUnit slot="article" />
                             </div>
 
                             {/* Share & Interaction */}

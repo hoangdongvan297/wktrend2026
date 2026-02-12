@@ -170,7 +170,7 @@ class YouTubeAPIManager {
                 const batchSize = Math.min(50, maxResults - allVideos.length);
                 if (batchSize <= 0) break;
 
-                const response = await youtube.videos.list({
+                const response: any = await youtube.videos.list({
                     part: ['snippet', 'statistics', 'contentDetails'],
                     chart: 'mostPopular',
                     regionCode,
@@ -222,10 +222,9 @@ class YouTubeAPIManager {
 
             for (let i = 0; i < uniqueIds.length; i += 50) {
                 const chunk = uniqueIds.slice(i, i + 50);
-                const response = await youtube.videos.list({
+                const response: any = await youtube.videos.list({
                     part: ['snippet', 'statistics', 'contentDetails'],
-                    // @ts-ignore
-                    id: chunk.join(','),
+                    id: chunk,
                 });
 
                 this.trackQuotaUsage(1);
@@ -265,7 +264,7 @@ class YouTubeAPIManager {
                 // Debug Search API Params
                 // console.log(`🔎 Searching: q=${query} type=video cat=${categoryId} region=${regionCode} max=${batchSize}`);
 
-                const response = await youtube.search.list({
+                const response: any = await youtube.search.list({
                     part: ['snippet'],
                     q: query,
                     type: ['video'],
@@ -312,7 +311,7 @@ class YouTubeAPIManager {
 
             for (let i = 0; i < uniqueIds.length; i += 50) {
                 const chunk = uniqueIds.slice(i, i + 50);
-                const response = await youtube.channels.list({
+                const response: any = await youtube.channels.list({
                     part: ['snippet'],
                     id: chunk,
                 });

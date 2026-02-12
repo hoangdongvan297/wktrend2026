@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { Music, PlayCircle, BarChart2, Radio, AlertCircle } from 'lucide-react';
 import { getYouTubeMusicChartsAction } from '@/app/actions/youtube-music-actions';
 import VideoCard from '@/components/VideoCard';
 import MusicCategoryBar from '@/components/MusicCategoryBar';
+import AdUnit from '@/components/AdUnit';
 
 interface Props {
     country: {
@@ -143,12 +144,20 @@ export default function YouTubeMusicClientContent({ country }: Props) {
                         ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-10 gap-x-8">
                                 {videos.map((video, index) => (
-                                    <VideoCard
-                                        key={typeof video.id === 'string' ? video.id : video.id?.videoId}
-                                        video={video}
-                                        rank={index + 1}
-                                        region={region}
-                                    />
+                                    <Fragment key={typeof video.id === 'string' ? video.id : video.id?.videoId}>
+                                        {/* Insert Ad after 4th item (index 3) */}
+                                        {index === 4 && (
+                                            <div className="col-span-full py-6">
+                                                <AdUnit slot="article" className="max-w-4xl mx-auto" />
+                                            </div>
+                                        )}
+                                        <VideoCard
+                                            key={typeof video.id === 'string' ? video.id : video.id?.videoId}
+                                            video={video}
+                                            rank={index + 1}
+                                            region={region}
+                                        />
+                                    </Fragment>
                                 ))}
                             </div>
                         ))}

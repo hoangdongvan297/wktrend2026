@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getSetting } from '@/lib/cms';
 import { COUNTRIES } from '@/lib/constants';
 import YouTubeMusicClientContent from './YouTubeMusicClientContent';
+import AdUnit from '@/components/AdUnit';
 
 type Props = {
     params: Promise<{ country: string }>;
@@ -41,5 +42,12 @@ export default async function SectionYouTubeMusicPage({ params }: Props) {
     const { country: countryCode } = await params;
     const country = COUNTRIES.find(c => c.code.toLowerCase() === countryCode.toLowerCase()) || COUNTRIES[0];
 
-    return <YouTubeMusicClientContent country={country} />;
+    return (
+        <div className="min-h-screen">
+            <div className="container-custom pt-32 mb-8">
+                <AdUnit slot="header" />
+            </div>
+            <YouTubeMusicClientContent country={country} />
+        </div>
+    );
 }

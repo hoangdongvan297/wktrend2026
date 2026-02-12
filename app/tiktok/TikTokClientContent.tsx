@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import TikTokCard from '@/components/TikTokCard';
 import { Music2, TrendingUp, Loader2, AlertCircle, Hash, Disc } from 'lucide-react';
 import { getTikTokTrendsAction, getTikTokHashtagsAction, getTikTokMusicAction } from '@/app/actions/tiktok-actions';
 import { TikTokVideo, TikTokHashtag, TikTokMusic } from '@/lib/tiktok-service';
 import { motion } from 'framer-motion';
+import AdUnit from '@/components/AdUnit';
 
 
 const MusicItem = ({ song }: { song: TikTokMusic }) => {
@@ -181,8 +182,16 @@ export default function TikTokClientContent() {
                         >
                             {activeTab === 'videos' && (
                                 <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                                    {videos.map((video) => (
-                                        <TikTokCard key={video.id} video={video} />
+                                    {videos.map((video, index) => (
+                                        <Fragment key={video.id}>
+                                            {/* Insert Ad after 4th item (index 3) */}
+                                            {index === 4 && (
+                                                <div className="col-span-full py-6">
+                                                    <AdUnit slot="article" className="max-w-4xl mx-auto" />
+                                                </div>
+                                            )}
+                                            <TikTokCard key={video.id} video={video} />
+                                        </Fragment>
                                     ))}
                                 </div>
                             )}

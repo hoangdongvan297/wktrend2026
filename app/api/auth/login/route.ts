@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Verify credentials
-        if (!verifyCredentials(username, password)) {
+        if (!await verifyCredentials(username, password)) {
             return NextResponse.json(
                 { error: 'Invalid username or password' },
                 { status: 401 }

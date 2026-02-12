@@ -41,6 +41,11 @@
     "**/*.test.ts",
     "**/*.spec.ts",
     "e2e",
-    "__tests__"
+    "__tests__",
+    "scripts",
+    "check-welcome-article.ts",
+    "create-sample-articles.ts",
+    "remove-all-external-images.ts",
+    "revalidate-blog.ts"
   ]
 }

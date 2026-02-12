@@ -5,7 +5,11 @@ export interface AdminSession {
     loginTime: number;
 }
 
-// Simple authentication - credentials from env
+import bcrypt from 'bcryptjs';
+import connectDB from '@/lib/db/mongodb';
+import Admin from '@/models/Admin';
+
+// Simple authentication - credentials from env (fallback)
 export const ADMIN_CREDENTIALS = {
     username: process.env.ADMIN_USERNAME || 'admin',
     password: process.env.ADMIN_PASSWORD || 'admin123',
@@ -17,11 +21,39 @@ const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 /**
  * Verify admin credentials
  */
-export function verifyCredentials(username: string, password: string): boolean {
-    return (
-        username === ADMIN_CREDENTIALS.username &&
-        password === ADMIN_CREDENTIALS.password
-    );
+export async function verifyCredentials(username: string, password: string): Promise<boolean> {
+    try {
+        await connectDB();
+
+        // 1. Check if admin exists in DB
+        const admin = await Admin.findOne({ username });
+
+        if (admin) {
+            // 2. Verify password with hash
+            return await bcrypt.compare(password, admin.passwordHash);
+        }
+
+        // 3. Fallback / Migration: If no admin in DB, check env credentials
+        if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+            // Auto-migrate: Create admin in DB with hashed password
+            console.log('✨ First login detected. Migrating admin credentials to Database...');
+            const salt = await bcrypt.genSalt(10);
+            const passwordHash = await bcrypt.hash(password, salt);
+
+            await Admin.create({
+                username,
+                passwordHash,
+            });
+            console.log('✅ Admin credentials migrated successfully.');
+
+            return true;
+        }
+
+        return false;
+    } catch (error) {
+        console.error('Auth verification error:', error);
+        return false;
+    }
 }
 
 /**

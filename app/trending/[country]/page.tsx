@@ -1,6 +1,7 @@
 import { COUNTRIES } from '@/lib/constants';
 import { getTrendingVideosAction } from '@/app/actions/video-actions';
 import CountryVideoList from '@/components/CountryVideoList';
+import AdUnit from '@/components/AdUnit';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { generateBreadcrumbSchema } from '@/lib/metadata';
@@ -87,6 +88,11 @@ export default async function CountryTrendingPage({ params }: Props) {
                         </p>
                     </div>
                 </div>
+            </div>
+
+            {/* Header Ad Slot */}
+            <div className="container-custom mb-12">
+                <AdUnit slot="header" />
             </div>
 
             {/* Video List with Sticky Category Bar */}

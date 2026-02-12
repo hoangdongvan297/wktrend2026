@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import VideoCard from '@/components/VideoCard';
 import CategoryBar from '@/components/CategoryBar';
+import AdUnit from '@/components/AdUnit';
 import { getTrendingVideosAction } from '@/app/actions/video-actions';
 import { Loader2, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -77,12 +78,20 @@ export default function CountryVideoList({ initialVideos, countryCode, initialCa
                         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-10 gap-x-6 px-4 md:px-0"
                     >
                         {videos?.map((video: any, index: number) => (
-                            <VideoCard
-                                key={video.id}
-                                video={video}
-                                rank={index + 1}
-                                region={countryCode}
-                            />
+                            <>
+                                {/* Insert Ad after 4th item (index 3) */}
+                                {index === 4 && (
+                                    <div className="col-span-full py-6">
+                                        <AdUnit slot="article" className="max-w-4xl mx-auto" />
+                                    </div>
+                                )}
+                                <VideoCard
+                                    key={video.id}
+                                    video={video}
+                                    rank={index + 1}
+                                    region={countryCode}
+                                />
+                            </>
                         ))}
                     </motion.div>
                 )}

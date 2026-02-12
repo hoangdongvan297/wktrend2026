@@ -17,6 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+import { generateWebSiteSchema } from '@/lib/metadata';
+import StructuredData from '@/components/StructuredData';
+
 export default function HomePage() {
-  return <HomeClientContent />;
+  return (
+    <>
+      <StructuredData data={generateWebSiteSchema()} />
+      <HomeClientContent />
+    </>
+  );
 }

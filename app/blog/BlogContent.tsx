@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import AdUnit from '@/components/AdUnit';
 import { Calendar, Clock, Eye, FileText, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { generateBreadcrumbSchema } from '@/lib/metadata';
@@ -64,6 +65,10 @@ export default function BlogContent({ allArticles }: BlogContentProps) {
                             Insights, trends, and deep dives into the world of viral content. Stay ahead of the viral wave.
                         </motion.p>
                     </div>
+                </div>
+
+                <div className="container-custom mb-16">
+                    <AdUnit slot="header" />
                 </div>
 
                 <div className="container-custom space-y-20">
@@ -139,52 +144,60 @@ export default function BlogContent({ allArticles }: BlogContentProps) {
 
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {articles.map((article: any, index: number) => (
-                                <motion.div
-                                    key={article.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.4 + (index * 0.1) }}
-                                >
-                                    <Link
-                                        href={`/blog/${article.slug}`}
-                                        className="glossy-card block group h-full flex flex-col p-4 sm:p-5"
+                                <>
+                                    {/* Insert Ad after 3rd item (index 2) */}
+                                    {index === 3 && (
+                                        <div className="col-span-full py-8">
+                                            <AdUnit slot="article" className="max-w-4xl mx-auto" />
+                                        </div>
+                                    )}
+                                    <motion.div
+                                        key={article.id}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: 0.4 + (index * 0.1) }}
                                     >
-                                        <div className="relative aspect-video overflow-hidden rounded-xl mb-6 shadow-lg">
-                                            <img
-                                                src={article.featuredImage || article.coverImage}
-                                                alt={article.title}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                            />
-                                            <div className="absolute top-3 left-3">
-                                                <span className="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-widest border border-white/10">
-                                                    {article.category}
-                                                </span>
+                                        <Link
+                                            href={`/blog/${article.slug}`}
+                                            className="glossy-card block group h-full flex flex-col p-4 sm:p-5"
+                                        >
+                                            <div className="relative aspect-video overflow-hidden rounded-xl mb-6 shadow-lg">
+                                                <img
+                                                    src={article.featuredImage || article.coverImage}
+                                                    alt={article.title}
+                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                                />
+                                                <div className="absolute top-3 left-3">
+                                                    <span className="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-widest border border-white/10">
+                                                        {article.category}
+                                                    </span>
+                                                </div>
                                             </div>
-                                        </div>
 
-                                        <h3 className="text-xl font-black text-gray-900 dark:text-white mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-tight">
-                                            {article.title}
-                                        </h3>
+                                            <h3 className="text-xl font-black text-gray-900 dark:text-white mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-tight">
+                                                {article.title}
+                                            </h3>
 
-                                        <p className="text-gray-500 dark:text-white/60 text-sm mb-6 line-clamp-2 font-medium flex-grow">
-                                            {article.excerpt}
-                                        </p>
+                                            <p className="text-gray-500 dark:text-white/60 text-sm mb-6 line-clamp-2 font-medium flex-grow">
+                                                {article.excerpt}
+                                            </p>
 
-                                        <div className="flex items-center justify-between pt-4 border-t border-black/5 dark:border-white/10 mt-auto">
-                                            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                                <span className="flex items-center gap-1">
-                                                    <Calendar className="w-3 h-3" />
-                                                    {new Date(article.publishedAt).toLocaleDateString()}
-                                                </span>
-                                                <span className="flex items-center gap-1">
-                                                    <Clock className="w-3 h-3" />
-                                                    {article.readTime}
-                                                </span>
+                                            <div className="flex items-center justify-between pt-4 border-t border-black/5 dark:border-white/10 mt-auto">
+                                                <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-gray-400">
+                                                    <span className="flex items-center gap-1">
+                                                        <Calendar className="w-3 h-3" />
+                                                        {new Date(article.publishedAt).toLocaleDateString()}
+                                                    </span>
+                                                    <span className="flex items-center gap-1">
+                                                        <Clock className="w-3 h-3" />
+                                                        {article.readTime}
+                                                    </span>
+                                                </div>
+                                                <ChevronRight className="w-4 h-4 text-blue-500 group-hover:translate-x-1 transition-transform" />
                                             </div>
-                                            <ChevronRight className="w-4 h-4 text-blue-500 group-hover:translate-x-1 transition-transform" />
-                                        </div>
-                                    </Link>
-                                </motion.div>
+                                        </Link>
+                                    </motion.div>
+                                </>
                             ))}
                         </div>
                     </section>

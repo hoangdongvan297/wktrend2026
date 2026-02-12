@@ -4,7 +4,7 @@ export interface ISetting extends Document {
     key: string;
     value: any;
     description?: string;
-    group: 'general' | 'appearance' | 'seo' | 'social' | 'api';
+    group: 'general' | 'appearance' | 'seo' | 'social' | 'api' | 'ads';
     createdAt: Date;
     updatedAt: Date;
 }
@@ -16,7 +16,7 @@ const SettingSchema = new Schema<ISetting>(
         description: { type: String },
         group: {
             type: String,
-            enum: ['general', 'appearance', 'seo', 'social', 'api'],
+            enum: ['general', 'appearance', 'seo', 'social', 'api', 'ads'],
             default: 'general'
         },
     },

@@ -1,17 +1,21 @@
 import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+
+
+
 import VideoPlayer from '@/components/VideoPlayer';
-import VelocityChart from '@/components/VelocityChart';
-import RegionalComparison from '@/components/RegionalComparison';
+import { VelocityChart, RegionalComparison, CommentSection } from '@/components/ClientVideoComponents';
+import AdUnit from '@/components/AdUnit';
 
 import { Eye, ThumbsUp, MessageCircle, TrendingUp, Clock, Calendar, Play } from 'lucide-react';
 import RelatedVideos from '@/components/RelatedVideos';
 import RelatedArticlesWrapper from '@/components/RelatedArticlesWrapper';
 import { getYouTubeAPI } from '@/lib/youtube-api';
 import { getVideoDetailsAction, getVideoAnalyticsAction, getVideoRegionalAction } from '@/app/actions/video-actions';
-import CommentSection from '@/components/CommentSection';
 import { SUPPORTED_REGIONS, getCategoryById } from '@/config/regions';
+import { generateVideoSchema } from '@/lib/metadata';
+import StructuredData from '@/components/StructuredData';
 
 // Helper to fetch real data or fallback to mock
 const getVideoData = async (videoId: string, searchParams?: { title?: string; channel?: string; published?: string; region?: string; rank?: string }) => {
@@ -282,7 +286,23 @@ export default async function VideoDetailPage(props: Props) {
 
     return (
         <div className="min-h-screen text-gray-900 selection:bg-red-500/30">
+            <StructuredData
+                data={generateVideoSchema({
+                    title: video.title,
+                    description: video.description.substring(0, 150),
+                    videoId: video.videoId,
+                    thumbnailUrl: video.thumbnail,
+                    uploadDate: video.publishedAt,
+                    views: video.viewCount,
+                    duration: video.duration,
+                })}
+            />
             <div className="container-custom py-8">
+                {/* Header Ad */}
+                <div className="mb-8">
+                    <AdUnit slot="header" />
+                </div>
+
                 {/* Breadcrumb */}
                 <nav className="mb-6 text-sm font-medium">
                     <a href="/" className="text-gray-500 hover:text-red-600 transition-colors">
@@ -367,7 +387,7 @@ export default async function VideoDetailPage(props: Props) {
                             </p>
 
                             <div className="mt-4 flex flex-wrap gap-2">
-                                {video.tags.map((tag) => (
+                                {video.tags.map((tag: string) => (
                                     <span
                                         key={tag}
                                         className="px-3 py-1 rounded-full bg-gray-100 border border-gray-200 text-sm text-gray-600 hover:bg-gray-200 transition-colors"
@@ -421,6 +441,9 @@ export default async function VideoDetailPage(props: Props) {
                                 Support the creator by watching on the official platform
                             </p>
                         </div>
+
+                        {/* Sidebar Ad */}
+                        <AdUnit slot="sidebar" />
 
                         {/* Quick Stats */}
                         <div className="glossy-card bg-white/80 backdrop-blur-xl border border-white/60 p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
