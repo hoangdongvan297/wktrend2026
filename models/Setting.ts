@@ -16,7 +16,7 @@ const SettingSchema = new Schema<ISetting>(
         description: { type: String },
         group: {
             type: String,
-            enum: ['general', 'appearance', 'seo', 'social', 'api', 'ads'],
+            enum: ['general', 'appearance', 'seo', 'social', 'system', 'security', 'api', 'ads'],
             default: 'general'
         },
     },

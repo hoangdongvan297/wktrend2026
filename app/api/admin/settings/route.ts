@@ -18,6 +18,7 @@ export async function GET(request: Request) {
 
         const query = group ? { group } : {};
         const settings = await Setting.find(query);
+        console.log(`🔍 Found ${settings.length} settings for query:`, query);
 
         return NextResponse.json(settings);
     } catch (error) {
