@@ -46,14 +46,20 @@ export default function MusicCategoryBar({ selectedCategory, onSelect, region = 
 
     return (
         <div className="w-full mb-8">
-            <div className="flex flex-wrap items-center justify-center gap-2 px-2">
+            <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-2 md:gap-1 lg:gap-2 px-2 w-full mx-auto">
                 {allGenres.map((genre) => (
                     <button
                         key={genre.id}
                         onClick={() => onSelect(genre.id)}
-                        className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-300 border ${selectedCategory === genre.id
-                            ? 'bg-red-600 text-white border-red-500 shadow-md shadow-red-500/20'
-                            : 'bg-white/60 dark:bg-white/5 backdrop-blur-md text-gray-500 dark:text-white/40 border-black/5 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 hover:shadow-sm'
+                        className={`
+                            relative whitespace-nowrap rounded-full font-bold transition-all duration-300 flex-shrink-0 border shadow-sm
+                            px-3 py-1.5 text-xs text-center
+                            md:px-1.5 md:py-1.5 md:text-[10px] 
+                            lg:px-2 lg:py-1.5 lg:text-xs
+                            xl:px-3 xl:py-2 xl:text-sm
+                            ${selectedCategory === genre.id
+                                ? 'bg-red-600 text-white border-red-500 shadow-md shadow-red-500/20'
+                                : 'bg-white/60 dark:bg-white/5 backdrop-blur-md text-gray-500 dark:text-white/40 border-black/5 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 hover:shadow-sm'
                             }`}
                     >
                         {genre.name}
