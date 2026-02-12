@@ -49,7 +49,7 @@ export async function generateArticleWithGPT4(prompt: ArticlePrompt): Promise<{
     let userPrompt = '';
 
     if (prompt.template === 'top10') {
-        systemPrompt = `You are a professional content writer for TrendzWorld, a YouTube trending analytics platform. Write engaging, SEO-optimized articles about trending videos. Use a conversational yet professional tone. Include relevant statistics and insights.`;
+        systemPrompt = `You are a professional content writer for WKTrend, a video trending analytics platform. Write engaging, SEO-optimized articles about trending videos. Use a conversational yet professional tone. Include relevant statistics and insights.`;
 
         userPrompt = `Write a comprehensive article about the top 10 trending YouTube videos right now. Here are the videos:
 

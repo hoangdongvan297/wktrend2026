@@ -2,8 +2,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Disclaimer | TrendzWorld',
-    description: 'Disclaimer and liability statement for TrendzWorld.',
+    title: 'Disclaimer | WKTrend',
+    description: 'Disclaimer and liability statement for WKTrend.',
 };
 
 export default function DisclaimerPage() {
@@ -19,7 +19,7 @@ export default function DisclaimerPage() {
 
                         <h2>1. General Information</h2>
                         <p>
-                            The information provided by TrendzWorld ("we," "us", or "our") on trendzworld.com (the "Site") is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.
+                            The information provided by WKTrend ("we," "us", or "our") on wktrend.com (the "Site") is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.
                         </p>
 
                         <h2>2. External Links Disclaimer</h2>
@@ -29,12 +29,12 @@ export default function DisclaimerPage() {
 
                         <h2>3. Use of Third-Party Logos and Trademarks</h2>
                         <p>
-                            All third-party trademarks (including logos and icons) referenced by TrendzWorld remain the property of their respective owners. Unless specifically identified as such, TrendzWorld’s use of third-party trademarks does not indicate any relationship, sponsorship, or endorsement between TrendzWorld and the owners of these trademarks. References to these trademarks are solely to identify the corresponding third-party goods and/or services.
+                            All third-party trademarks (including logos and icons) referenced by WKTrend remain the property of their respective owners. Unless specifically identified as such, WKTrend’s use of third-party trademarks does not indicate any relationship, sponsorship, or endorsement between WKTrend and the owners of these trademarks. References to these trademarks are solely to identify the corresponding third-party goods and/or services.
                         </p>
 
                         <h2>4. API Usage Disclaimer</h2>
                         <p>
-                            TrendzWorld uses publicly available APIs from services such as YouTube Data API, Spotify Web API, Apple Music API, and others to display trending content. We do not claim ownership of the content displayed. All video titles, descriptions, thumbnails, and statistics are the property of their respective content creators and platforms. By using this Site, you agree to be bound by the YouTube Terms of Service and other respective platform policies.
+                            WKTrend uses publicly available APIs from services such as YouTube Data API, Spotify Web API, Apple Music API, and others to display trending content. We do not claim ownership of the content displayed. All video titles, descriptions, thumbnails, and statistics are the property of their respective content creators and platforms. By using this Site, you agree to be bound by the YouTube Terms of Service and other respective platform policies.
                         </p>
 
                         <h2>5. No Professional Advice</h2>

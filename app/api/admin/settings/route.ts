@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db/mongodb';
 import Setting from '@/models/Setting';
 import { isAuthenticated } from '@/lib/auth';
+import { logActivity } from '@/app/actions/admin-actions';
 
 export async function GET(request: Request) {
     try {
@@ -45,6 +46,15 @@ export async function POST(request: Request) {
             { key },
             { value, group, description },
             { upsert: true, new: true }
+        );
+
+
+        // Log the change
+        await logActivity(
+            'Settings Updated',
+            `System setting "${key}" was updated to: ${JSON.stringify(value)}`,
+            'success',
+            { key, value, group }
         );
 
         return NextResponse.json(setting);

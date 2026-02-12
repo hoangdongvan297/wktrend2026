@@ -1,6 +1,6 @@
-# TrendzWorld - Production Deployment Guide
+# WKTrend - Production Deployment Guide
 
-Complete step-by-step guide to deploy TrendzWorld to a Google Cloud VPS.
+Complete step-by-step guide to deploy WKTrend to a Google Cloud VPS.
 
 ---
 
@@ -18,8 +18,8 @@ Complete step-by-step guide to deploy TrendzWorld to a Google Cloud VPS.
 ```bash
 # On VPS
 cd /opt
-git clone https://github.com/yourusername/trendzworld.git
-cd trendzworld
+git clone https://github.com/yourusername/wktrend.git
+cd wktrend
 cp .env.production.example .env.production
 nano .env.production  # Edit with your credentials
 npm install --production
@@ -51,7 +51,7 @@ pm2 save
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
 2. Create new VM instance:
-   - **Name:** trendzworld-prod
+   - **Name:** wktrend-prod
    - **Region:** us-central1 (or closest to audience)
    - **Machine type:** e2-medium (2 vCPU, 4GB RAM)
    - **Boot disk:** Ubuntu 22.04 LTS, 30GB SSD
@@ -164,9 +164,9 @@ sudo ufw status
 
 ```bash
 cd /opt
-sudo git clone https://github.com/yourusername/trendzworld.git
-cd trendzworld
-sudo chown -R $USER:$USER /opt/trendzworld
+sudo git clone https://github.com/yourusername/wktrend.git
+cd wktrend
+sudo chown -R $USER:$USER /opt/wktrend
 ```
 
 ### Configure Environment
@@ -183,7 +183,7 @@ nano .env.production
 - `OPENAI_API_KEY` - Your OpenAI API key
 - `ANTHROPIC_API_KEY` - Your Anthropic API key
 - `XAI_API_KEY` - Your xAI API key
-- `NEXT_PUBLIC_SITE_URL` - Your domain (https://trendzworld.com)
+- `NEXT_PUBLIC_SITE_URL` - Your domain (https://wktrend.com)
 
 ### Install Dependencies
 
@@ -202,8 +202,8 @@ This will create `.next` folder with optimized production build.
 ### Create Log Directory
 
 ```bash
-sudo mkdir -p /var/log/trendzworld
-sudo chown -R $USER:$USER /var/log/trendzworld
+sudo mkdir -p /var/log/wktrend
+sudo chown -R $USER:$USER /var/log/wktrend
 ```
 
 ---
@@ -213,13 +213,13 @@ sudo chown -R $USER:$USER /var/log/trendzworld
 ### Copy Nginx Config
 
 ```bash
-sudo cp nginx.conf /etc/nginx/sites-available/trendzworld
+sudo cp nginx.conf /etc/nginx/sites-available/wktrend
 ```
 
 ### Edit Config (Update Domain)
 
 ```bash
-sudo nano /etc/nginx/sites-available/trendzworld
+sudo nano /etc/nginx/sites-available/wktrend
 ```
 
 Replace `trendzworld.com` with your actual domain.
@@ -227,7 +227,7 @@ Replace `trendzworld.com` with your actual domain.
 ### Enable Site
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/trendzworld /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/wktrend /etc/nginx/sites-enabled/
 sudo rm /etc/nginx/sites-enabled/default  # Remove default site
 ```
 
@@ -255,7 +255,7 @@ sudo systemctl reload nginx
 ### Obtain Certificate
 
 ```bash
-sudo certbot --nginx -d trendzworld.com -d www.trendzworld.com
+sudo certbot --nginx -d wktrend.com -d www.wktrend.com
 ```
 
 Follow prompts:
@@ -299,10 +299,10 @@ Copy and run the command it outputs (starts with `sudo env PATH=...`).
 
 ```bash
 pm2 list
-pm2 logs trendzworld
+pm2 logs wktrend
 ```
 
-Visit `https://your-domain.com` - should see TrendzWorld homepage!
+Visit `https://wktrend.com` - should see WKTrend homepage!
 
 ---
 
@@ -318,19 +318,19 @@ Add these jobs:
 
 ```cron
 # Fetch trending videos every 15 minutes
-*/15 * * * * cd /opt/trendzworld && npm run fetch:trending >> /var/log/trendzworld/cron.log 2>&1
+*/15 * * * * cd /opt/wktrend && npm run fetch:trending >> /var/log/wktrend/cron.log 2>&1
 
 # Update velocity scores hourly
-0 * * * * cd /opt/trendzworld && npm run update:velocity >> /var/log/trendzworld/cron.log 2>&1
+0 * * * * cd /opt/wktrend && npm run update:velocity >> /var/log/wktrend/cron.log 2>&1
 
 # Generate AI articles every 6 hours
-0 */6 * * * cd /opt/trendzworld && npm run generate:article >> /var/log/trendzworld/cron.log 2>&1
+0 */6 * * * cd /opt/wktrend && npm run generate:article >> /var/log/wktrend/cron.log 2>&1
 
 # Warm cache every 30 minutes
-*/30 * * * * cd /opt/trendzworld && npm run warm:cache >> /var/log/trendzworld/cron.log 2>&1
+*/30 * * * * cd /opt/wktrend && npm run warm:cache >> /var/log/wktrend/cron.log 2>&1
 
 # Backup MongoDB daily at 2 AM
-0 2 * * * mongodump --uri="mongodb://localhost:27017/trendzworld" --out="/backups/mongodb/$(date +\%Y\%m\%d_\%H\%M\%S)" >> /var/log/trendzworld/backup.log 2>&1
+0 2 * * * mongodump --uri="mongodb://localhost:27017/wktrend" --out="/backups/mongodb/$(date +\%Y\%m\%d_\%H\%M\%S)" >> /var/log/wktrend/backup.log 2>&1
 ```
 
 **Note:** Create corresponding npm scripts in `package.json` for these tasks.
@@ -360,7 +360,7 @@ sudo apt install docker-compose -y
 ### Deploy with Docker
 
 ```bash
-cd /opt/trendzworld
+cd /opt/wktrend
 cp .env.production.example .env.production
 nano .env.production  # Edit credentials
 
@@ -391,29 +391,29 @@ pm2 list
 pm2 monit
 
 # View logs
-pm2 logs trendzworld
+pm2 logs wktrend
 
 # View specific logs
-pm2 logs trendzworld --err  # Error logs only
-pm2 logs trendzworld --out  # Output logs only
+pm2 logs wktrend --err  # Error logs only
+pm2 logs wktrend --out  # Output logs only
 ```
 
 ### Nginx Logs
 
 ```bash
 # Access logs
-sudo tail -f /var/log/nginx/trendzworld-access.log
+sudo tail -f /var/log/nginx/wktrend-access.log
 
 # Error logs
-sudo tail -f /var/log/nginx/trendzworld-error.log
+sudo tail -f /var/log/nginx/wktrend-error.log
 ```
 
 ### Application Logs
 
 ```bash
-tail -f /var/log/trendzworld/error.log
-tail -f /var/log/trendzworld/out.log
-tail -f /var/log/trendzworld/cron.log
+tail -f /var/log/wktrend/error.log
+tail -f /var/log/wktrend/out.log
+tail -f /var/log/wktrend/cron.log
 ```
 
 ### MongoDB Status
@@ -439,7 +439,7 @@ redis-cli info
 
 **Check PM2 logs:**
 ```bash
-pm2 logs trendzworld --err
+pm2 logs wktrend --err
 ```
 
 **Common issues:**
@@ -455,10 +455,10 @@ pm2 logs trendzworld --err
 pm2 list
 
 # Check Nginx logs
-sudo tail /var/log/nginx/trendzworld-error.log
+sudo tail /var/log/nginx/wktrend-error.log
 
 # Restart services
-pm2 restart trendzworld
+pm2 restart wktrend
 sudo systemctl reload nginx
 ```
 
@@ -466,7 +466,7 @@ sudo systemctl reload nginx
 
 **Re-obtain certificate:**
 ```bash
-sudo certbot --nginx -d trendzworld.com -d www.trendzworld.com --force-renewal
+sudo certbot --nginx -d wktrend.com -d www.wktrend.com --force-renewal
 ```
 
 ### Database Connection Errors
@@ -499,7 +499,7 @@ redis-cli FLUSHALL
 
 **Restart application:**
 ```bash
-pm2 restart trendzworld
+pm2 restart wktrend
 ```
 
 ---
@@ -509,31 +509,31 @@ pm2 restart trendzworld
 ### Deploying Updates
 
 ```bash
-cd /opt/trendzworld
+cd /opt/wktrend
 git pull origin main
 npm install --production
 npm run build
-pm2 restart trendzworld
+pm2 restart wktrend
 ```
 
 ### Database Backups
 
 **Manual backup:**
 ```bash
-mongodump --uri="mongodb://localhost:27017/trendzworld" --out="/backups/mongodb/manual_$(date +%Y%m%d)"
+mongodump --uri="mongodb://localhost:27017/wktrend" --out="/backups/mongodb/manual_$(date +%Y%m%d)"
 ```
 
 **Restore from backup:**
 ```bash
-mongorestore --uri="mongodb://localhost:27017/trendzworld" /backups/mongodb/20240201_120000/trendzworld
+mongorestore --uri="mongodb://localhost:27017/wktrend" /backups/mongodb/20240201_120000/wktrend
 ```
 
 ### Log Rotation
 
-Create `/etc/logrotate.d/trendzworld`:
+Create `/etc/logrotate.d/wktrend`:
 
 ```
-/var/log/trendzworld/*.log {
+/var/log/wktrend/*.log {
     daily
     rotate 7
     compress
@@ -594,7 +594,7 @@ Create indexes for better query performance:
 
 ```javascript
 // MongoDB shell
-use trendzworld
+use wktrend
 
 db.videos.createIndex({ videoId: 1 })
 db.videos.createIndex({ region: 1, publishedAt: -1 })
@@ -608,13 +608,13 @@ db.articles.createIndex({ publishedAt: -1 })
 ## 📞 Support
 
 For issues or questions:
-- Check logs: `pm2 logs trendzworld`
+- Check logs: `pm2 logs wktrend`
 - Review this guide
 - Check GitHub issues
-- Contact: support@trendzworld.com
+- Contact: support@wktrend.com
 
 ---
 
 **✅ Deployment Complete!**
 
-Your TrendzWorld platform is now live at `https://trendzworld.com`
+Your WKTrend platform is now live at `https://wktrend.com`

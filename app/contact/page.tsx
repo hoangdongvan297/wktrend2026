@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
 export const metadata: Metadata = {
-    title: 'Contact Us | TrendzWorld',
-    description: 'Get in touch with the TrendzWorld team.',
+    title: 'Contact Us | WKTrend',
+    description: 'Get in touch with the WKTrend team.',
 };
 
 export default function ContactPage() {
@@ -27,8 +27,8 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Email Us</h3>
-                                    <p className="text-gray-500 dark:text-gray-400">contact@trendzworld.com</p>
-                                    <p className="text-gray-500 dark:text-gray-400">support@trendzworld.com</p>
+                                    <p className="text-gray-500 dark:text-gray-400">contact@wktrend.com</p>
+                                    <p className="text-gray-500 dark:text-gray-400">support@wktrend.com</p>
                                 </div>
                             </div>
 

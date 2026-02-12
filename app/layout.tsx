@@ -34,8 +34,8 @@ export default async function RootLayout({
     { href: '/blog', icon: 'FileText', label: 'News', color: 'text-blue-400' },
   ]);
 
-  const siteTitle = await getSetting('site_title', 'TrendzWorld');
-  const siteTagline = await getSetting('site_tagline', 'Analytics');
+  const siteTitle = await getSetting('site_title', 'WKTrend');
+  const siteTagline = await getSetting('site_tagline', 'Viral Trends Analytics');
 
   const footerItems = await getMenu('footer', []);
 
@@ -54,15 +54,46 @@ export default async function RootLayout({
 
   const socialSettings = await getSettingsGroup('social');
 
+  // SEO & Scripts
+  const gaId = await getSetting('google_analytics_id', '');
+  const verificationCode = await getSetting('google_site_verification', '');
+  const customHeadScripts = await getSetting('custom_head_scripts', '');
+
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://i.ytimg.com" />
         <link rel="preconnect" href="https://yt3.ggpht.com" />
         <link rel="preconnect" href="https://p16-sign-va.tiktokcdn.com" />
+
+        {/* Google Site Verification */}
+        {verificationCode && (
+          <meta name="google-site-verification" content={verificationCode} />
+        )}
+
+        {/* Google Analytics */}
+        {gaId && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${gaId}');
+                `,
+              }}
+            />
+          </>
+        )}
         <AdSenseScript />
       </head>
       <body className="antialiased" suppressHydrationWarning>
+        {/* Custom Site Scripts (Injected here to avoid head hydration errors) */}
+        {customHeadScripts && (
+          <div style={{ display: 'none' }} dangerouslySetInnerHTML={{ __html: customHeadScripts }} />
+        )}
         <StructuredData data={generateOrganizationSchema()} />
         <Header menuItems={headerMenu} title={siteTitle} tagline={siteTagline} />
         <main>{children}</main>

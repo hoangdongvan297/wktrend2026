@@ -65,3 +65,60 @@ export async function getComments(videoId: string, limit = 20) {
         return { success: false, comments: [], error: 'Failed to load comments' };
     }
 }
+
+/**
+ * Admin: Get all comments with article titles
+ */
+export async function getCommentsAction(limit = 100) {
+    try {
+        await connectToDatabase();
+
+        const comments = await Comment.find()
+            .sort({ createdAt: -1 })
+            .limit(limit)
+            .populate('videoId') // Assuming videoId refers to Article in this context if used for blog
+            .lean();
+
+        return comments.map((c: any) => ({
+            id: c._id.toString(),
+            content: c.content,
+            authorName: c.authorName || 'Anonymous',
+            status: c.status || 'pending',
+            createdAt: c.createdAt.toISOString(),
+            articleTitle: c.videoId?.title || 'Trending Video',
+        }));
+    } catch (error) {
+        console.error('Error in getCommentsAction:', error);
+        return [];
+    }
+}
+
+/**
+ * Admin: Update comment status
+ */
+export async function updateCommentStatusAction(id: string, status: string) {
+    try {
+        await connectToDatabase();
+        await Comment.findByIdAndUpdate(id, { status });
+        revalidatePath('/admin/comments');
+        return { success: true };
+    } catch (error) {
+        console.error('Error in updateCommentStatusAction:', error);
+        return { success: false };
+    }
+}
+
+/**
+ * Admin: Delete comment
+ */
+export async function deleteCommentAction(id: string) {
+    try {
+        await connectToDatabase();
+        await Comment.findByIdAndDelete(id);
+        revalidatePath('/admin/comments');
+        return { success: true };
+    } catch (error) {
+        console.error('Error in deleteCommentAction:', error);
+        return { success: false };
+    }
+}

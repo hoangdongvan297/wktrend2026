@@ -18,7 +18,7 @@ interface FooterProps {
 export default function Footer({
     menus = [],
     socials = {},
-    title = 'TrendzWorld',
+    title = 'WKTrend',
     tagline = 'Viral Intelligence'
 }: FooterProps) {
     const currentYear = new Date().getFullYear();
@@ -156,7 +156,7 @@ export default function Footer({
                         </div>
 
                         <div className="text-[11px] font-bold text-gray-400 dark:text-white/20 uppercase tracking-widest">
-                            &copy; {currentYear} <span className="text-gray-900 dark:text-white">TrendzWorld</span>. Built for Viral Growth.
+                            &copy; {currentYear} <span className="text-gray-900 dark:text-white">WKTrend</span>. Built for Viral Growth.
                         </div>
                     </div>
                 </div>

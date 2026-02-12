@@ -192,8 +192,8 @@ RESPONSE FORMAT (JSON):
             headers: {
                 'Authorization': `Bearer ${apiKey}`,
                 'Content-Type': 'application/json',
-                'HTTP-Referer': 'https://trendzworld.com',
-                'X-Title': 'TrendzWorld'
+                'HTTP-Referer': 'https://wktrend.com',
+                'X-Title': 'WKTrend'
             },
             body: JSON.stringify({
                 model: 'x-ai/grok-beta',

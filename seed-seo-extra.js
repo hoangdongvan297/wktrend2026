@@ -28,7 +28,7 @@ async function seedSEOExtra() {
             // Home
             {
                 key: 'seo_home_title',
-                value: 'TrendzWorld - Global Trending Analytics & Viral Videos',
+                value: 'WKTrend - Global Trending Analytics & Viral Videos',
                 group: 'seo',
                 description: 'SEO Title for the Homepage'
             },
@@ -41,7 +41,7 @@ async function seedSEOExtra() {
             // Billionaires
             {
                 key: 'seo_billionaires_title',
-                value: 'Real-Time Billionaire Rankings & Wealth Tracker | TrendzWorld',
+                value: 'Real-Time Billionaire Rankings & Wealth Tracker | WKTrend',
                 group: 'seo',
                 description: 'SEO Title for Billionaires Page'
             },
@@ -54,7 +54,7 @@ async function seedSEOExtra() {
             // Apple Music
             {
                 key: 'seo_apple_music_title',
-                value: 'Apple Music Top 100 Charts & Rankings | TrendzWorld',
+                value: 'Apple Music Top 100 Charts & Rankings | WKTrend',
                 group: 'seo',
                 description: 'SEO Title for Apple Music Page'
             },
@@ -67,7 +67,7 @@ async function seedSEOExtra() {
             // Spotify
             {
                 key: 'seo_spotify_title',
-                value: 'Spotify Top 50 Global & Viral Charts | TrendzWorld',
+                value: 'Spotify Top 50 Global & Viral Charts | WKTrend',
                 group: 'seo',
                 description: 'SEO Title for Spotify Page'
             },
@@ -80,7 +80,7 @@ async function seedSEOExtra() {
             // TikTok
             {
                 key: 'seo_tiktok_title',
-                value: 'TikTok Trending Videos, Music & Hashtags | TrendzWorld',
+                value: 'TikTok Trending Videos, Music & Hashtags | WKTrend',
                 group: 'seo',
                 description: 'SEO Title for TikTok Page'
             },
@@ -93,7 +93,7 @@ async function seedSEOExtra() {
             // Blog
             {
                 key: 'seo_blog_title',
-                value: 'Latest Trends, News & Viral Reports | TrendzWorld',
+                value: 'Latest Trends, News & Viral Reports | WKTrend',
                 group: 'seo',
                 description: 'SEO Title for Blog Page'
             },

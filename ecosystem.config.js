@@ -1,10 +1,10 @@
 module.exports = {
     apps: [
         {
-            name: 'trendzworld',
+            name: 'wktrend',
             script: 'node_modules/next/dist/bin/next',
             args: 'start',
-            cwd: '/opt/trendzworld',
+            cwd: '/opt/wktrend',
             instances: 1,
             autorestart: true,
             watch: false,
@@ -13,8 +13,8 @@ module.exports = {
                 NODE_ENV: 'production',
                 PORT: 3000,
             },
-            error_file: '/var/log/trendzworld/error.log',
-            out_file: '/var/log/trendzworld/out.log',
+            error_file: '/var/log/wktrend/error.log',
+            out_file: '/var/log/wktrend/out.log',
             log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
             merge_logs: true,
             time: true,

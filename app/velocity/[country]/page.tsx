@@ -49,19 +49,19 @@ export default async function SectionVelocityPage({ params }: Props) {
     return (
         <div className="min-h-screen pb-20">
             {/* Hero Section */}
-            <div className="relative py-20 mb-12 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 via-blue-600/10 to-transparent blur-3xl opacity-30" />
+            <div className="relative py-20 mb-8 overflow-hidden">
                 <div className="container-custom relative z-10 text-center">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[11px] font-black uppercase tracking-widest text-white/70 mb-6">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600/5 dark:bg-blue-600/10 border border-blue-500/20 text-blue-700 dark:text-blue-400 font-black text-[11px] uppercase tracking-widest mb-6 backdrop-blur-md shadow-sm">
                         <span className="text-lg">{countryFlag}</span>
                         <span>High Velocity Trends: {countryName}</span>
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white mb-6">
-                        Velocity <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-500">Charts</span>
+
+                    <h1 className="text-5xl md:text-7xl font-black tracking-tight text-gray-900 dark:text-white mb-6">
+                        Velocity <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Charts</span>
                     </h1>
-                    <p className="text-lg text-white/60 max-w-2xl mx-auto font-medium">
-                        Real-time fastest growing videos in {countryName}.
-                        Updated every 15 minutes.
+
+                    <p className="text-lg md:text-xl text-gray-600 dark:text-white/70 max-w-2xl mx-auto font-medium">
+                        Real-time fastest growing videos in <span className="text-blue-600 dark:text-blue-500 font-black">{countryName}</span>. Updated every 15 minutes.
                     </p>
                 </div>
             </div>

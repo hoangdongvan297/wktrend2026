@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 
 // Hardcoded URI
-const MONGODB_URI = 'mongodb://127.0.0.1:27017/trendzworld';
+const MONGODB_URI = 'mongodb://127.0.0.1:27017/wktrend';
 
 // Models
 import Article from './models/Article';
@@ -54,11 +54,11 @@ async function seedData() {
 
         // Seed Settings
         const defaultSettings = [
-            { key: 'site_name', value: 'TrendzWorld', group: 'general', description: 'Website Name' },
+            { key: 'site_name', value: 'WKTrend', group: 'general', description: 'Website Name' },
             { key: 'site_description', value: 'Discover the latest viral trends from around the world.', group: 'general', description: 'SEO Description' },
-            { key: 'contact_email', value: 'admin@trendzworld.com', group: 'general', description: 'Contact Email' },
-            { key: 'social_facebook', value: 'https://facebook.com/trendzworld', group: 'social', description: 'Facebook URL' },
-            { key: 'social_twitter', value: 'https://twitter.com/trendzworld', group: 'social', description: 'Twitter URL' },
+            { key: 'contact_email', value: 'admin@wktrend.com', group: 'general', description: 'Contact Email' },
+            { key: 'social_facebook', value: 'https://facebook.com/wktrend', group: 'social', description: 'Facebook URL' },
+            { key: 'social_twitter', value: 'https://twitter.com/wktrend', group: 'social', description: 'Twitter URL' },
         ];
 
         for (const setting of defaultSettings) {
@@ -87,9 +87,9 @@ async function seedData() {
         const existingArticle = await Article.findOne({});
         if (!existingArticle) {
             await Article.create({
-                title: 'Welcome to TrendzWorld',
-                slug: 'welcome-to-trendzworld',
-                content: '<p>Welcome to the new TrendzWorld admin panel. This is a sample article.</p>',
+                title: 'Welcome to WKTrend',
+                slug: 'welcome-to-wktrend',
+                content: '<p>Welcome to the new WKTrend admin panel. This is a sample article.</p>',
                 excerpt: 'This is a sample article to demonstrate the blog functionality.',
                 featuredImage: 'https://images.unsplash.com/photo-1499750310159-5254f412c2de?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80',
                 category: 'News',
@@ -97,8 +97,8 @@ async function seedData() {
                 author: 'Admin',
                 status: 'published',
                 publishedAt: new Date(),
-                metaTitle: 'Welcome to TrendzWorld',
-                metaDescription: 'Welcome to the new TrendzWorld admin panel.',
+                metaTitle: 'Welcome to WKTrend',
+                metaDescription: 'Welcome to the new WKTrend admin panel.',
                 viewCount: 125,
             });
             console.log('Seeded Sample Article');

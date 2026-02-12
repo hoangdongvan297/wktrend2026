@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Key, FileText, LogOut, Menu, X, Settings, Palette, Image, DollarSign } from 'lucide-react';
+import { LayoutDashboard, Key, FileText, LogOut, Menu, X, Settings, Palette, Image, DollarSign, MessageSquare, BarChart3, CloudLightning } from 'lucide-react';
 import { useState } from 'react';
 
 export default function AdminNav() {
@@ -30,6 +30,21 @@ export default function AdminNav() {
             name: 'Appearance',
             href: '/admin/menus',
             icon: Palette,
+        },
+        {
+            name: 'Analytics',
+            href: '/admin/analytics/content',
+            icon: BarChart3,
+        },
+        {
+            name: 'Comments',
+            href: '/admin/comments',
+            icon: MessageSquare,
+        },
+        {
+            name: 'Scrapers',
+            href: '/admin/scrapers',
+            icon: CloudLightning,
         },
         {
             name: 'API Keys',
@@ -67,7 +82,7 @@ export default function AdminNav() {
                         <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
                             <LayoutDashboard className="w-5 h-5 text-white" />
                         </div>
-                        <span className="font-bold text-white text-lg">Admin Panel</span>
+                        <span className="font-bold text-white text-lg">WKTrend Admin</span>
                     </Link>
 
                     {/* Desktop Navigation */}

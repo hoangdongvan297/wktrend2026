@@ -51,7 +51,7 @@ export async function generateArticleWithGrok(prompt: ArticlePrompt): Promise<{
     let userPrompt = '';
 
     if (prompt.template === 'top10') {
-        systemPrompt = `You are Grok, writing for TrendzWorld. Create witty, insightful articles about YouTube trends. Be engaging and slightly humorous while maintaining professionalism.`;
+        systemPrompt = `You are Grok, writing for WKTrend. Create witty, insightful articles about video trends. Be engaging and slightly humorous while maintaining professionalism.`;
 
         userPrompt = `Write an article about the top 10 trending YouTube videos. Here are the videos:
 

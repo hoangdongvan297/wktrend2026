@@ -14,7 +14,7 @@ declare global {
     var mongoose: MongooseConnection | undefined;
 }
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/trendzworld';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/wktrend';
 
 if (!MONGODB_URI) {
     throw new Error('Please define MONGODB_URI in your .env.local file');

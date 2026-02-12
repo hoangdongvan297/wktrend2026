@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-const siteName = 'TrendzWorld';
-const siteDescription = 'Track viral videos across 30 countries. Analyze growth velocity, discover trending content, and stay ahead of the curve with real-time YouTube analytics.';
+const siteName = 'WKTrend';
+const siteDescription = 'Track viral videos across 30 countries. Analyze growth velocity, discover trending content, and stay ahead of the curve with real-time video analytics.';
 
 export const defaultMetadata: Metadata = {
     title: {
@@ -11,9 +11,9 @@ export const defaultMetadata: Metadata = {
     },
     description: siteDescription,
     keywords: ['YouTube trending', 'viral videos', 'video analytics', 'trending analysis', 'velocity tracking', 'YouTube statistics'],
-    authors: [{ name: 'TrendzWorld Team' }],
-    creator: 'TrendzWorld',
-    publisher: 'TrendzWorld',
+    authors: [{ name: 'WKTrend Team' }],
+    creator: 'WKTrend',
+    publisher: 'WKTrend',
     metadataBase: new URL(siteUrl),
     alternates: {
         canonical: './',
@@ -43,7 +43,7 @@ export const defaultMetadata: Metadata = {
         title: `${siteName} - YouTube Trending Analytics`,
         description: siteDescription,
         images: [`${siteUrl}/og-image.jpg`],
-        creator: '@trendzworld',
+        creator: '@wktrend',
     },
     robots: {
         index: true,
@@ -190,8 +190,8 @@ export function generateOrganizationSchema() {
         url: siteUrl,
         logo: `${siteUrl}/logo.png`,
         sameAs: [
-            'https://twitter.com/trendzworld',
-            'https://github.com/trendzworld',
+            'https://twitter.com/wktrend',
+            'https://github.com/wktrend',
         ],
     };
 }
@@ -227,7 +227,7 @@ export function generateArticleSchema({
         dateModified: modifiedAt || publishedAt,
         author: {
             '@type': 'Person',
-            name: 'TrendzWorld Editorial',
+            name: 'WKTrend Editorial',
         },
         publisher: {
             '@type': 'Organization',

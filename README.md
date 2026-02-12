@@ -1,11 +1,11 @@
-# 🌍 TrendzWorld - YouTube Trending Analytics Platform
+# 🌍 WKTrend - Global Video Trending Analytics Platform
 
-![TrendzWorld Banner](https://img.shields.io/badge/YouTube-Trending-red?style=for-the-badge&logo=youtube)
+![WKTrend Banner](https://img.shields.io/badge/Video-Trending-red?style=for-the-badge&logo=youtube)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 
-> **Discover what's trending on YouTube worldwide. Track viral videos, analyze growth velocity, and explore trending content across 30 countries.**
+> **Discover what's trending worldwide. Track viral videos, analyze growth velocity, and explore trending content across 30 countries.**
 
 ---
 
@@ -74,8 +74,8 @@
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/trendzworld.git
-   cd trendzworld
+   git clone https://github.com/yourusername/wktrend.git
+   cd wktrend
    ```
 
 2. **Install dependencies**
@@ -101,7 +101,7 @@
    XAI_API_KEY=your_xai_api_key
 
    # Database (Local MongoDB)
-   MONGODB_URI=mongodb://localhost:27017/trendzworld
+   MONGODB_URI=mongodb://localhost:27017/wktrend
    REDIS_URL=redis://localhost:6379
 
    # App Configuration
@@ -122,7 +122,7 @@
 ## 📁 Project Structure
 
 ```
-trendzworld/
+wktrend/
 ├── app/                        # Next.js App Router pages
 │   ├── api/                   # API routes
 │   │   └── cron/              # Cron job endpoints
@@ -176,7 +176,7 @@ Add to crontab:
 crontab -e
 
 # Add this line:
-*/15 * * * * curl -X POST https://yourdomain.com/api/cron/fetch-trending \
+*/15 * * * * curl -X POST https://wktrend.com/api/cron/fetch-trending \
   -H "Authorization: Bearer your_cron_secret"
 ```
 
@@ -274,7 +274,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📧 Contact
 
-For questions or support, reach out to: hello@trendzworld.com
+For questions or support, reach out to: hello@wktrend.com
 
 ---
 

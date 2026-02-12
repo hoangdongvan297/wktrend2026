@@ -2,8 +2,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Privacy Policy | TrendzWorld',
-    description: 'Privacy Policy for TrendzWorld. Learn how we collect, use, and protect your data.',
+    title: 'Privacy Policy | WKTrend',
+    description: 'Privacy Policy for WKTrend. Learn how we collect, use, and protect your data.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
 
                         <h2>1. Introduction</h2>
                         <p>
-                            Welcome to TrendzWorld ("we," "our," or "us"). We are committed to protecting your privacy and ensuring you have a positive experience on our website. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website trendzworld.com.
+                            Welcome to WKTrend ("we," "our," or "us"). We are committed to protecting your privacy and ensuring you have a positive experience on our website. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website wktrend.com.
                         </p>
 
                         <h2>2. Information We Collect</h2>
@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
                             If you have questions or comments about this Privacy Policy, please contact us at:
                         </p>
                         <p className="font-bold">
-                            Email: contact@trendzworld.com
+                            Email: contact@wktrend.com
                         </p>
                     </div>
                 </div>

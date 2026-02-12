@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Globe, Search, Filter, TrendingUp, DollarSign } from 'lucide-react';
 import { getBillionaires, getAvailableCountries, type Billionaire } from '@/app/actions/billionaires-actions';
@@ -147,7 +147,7 @@ export default function BillionairesClientContent({ initialData }: ClientProps) 
                                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
                             >
                                 {visibleBillionaires.map((b, index) => (
-                                    <>
+                                    <Fragment key={b.name || index}>
                                         {/* Insert Ad after 6th item (index 5) - end of 2nd row on large screens */}
                                         {index === 6 && (
                                             <div className="col-span-full py-8">
@@ -160,7 +160,7 @@ export default function BillionairesClientContent({ initialData }: ClientProps) 
                                             // Reset delay logic: modulo 20 so new batches start fast
                                             delay={(index % 20) * 0.05}
                                         />
-                                    </>
+                                    </Fragment>
                                 ))}
                             </motion.div>
 

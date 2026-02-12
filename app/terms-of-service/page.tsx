@@ -2,8 +2,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Terms of Service | TrendzWorld',
-    description: 'Terms of Service for TrendzWorld.',
+    title: 'Terms of Service | WKTrend',
+    description: 'Terms of Service for WKTrend.',
 };
 
 export default function TermsPage() {
@@ -19,7 +19,7 @@ export default function TermsPage() {
 
                         <h2>1. Agreement to Terms</h2>
                         <p>
-                            These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and TrendzWorld ("we," "us" or "our"), concerning your access to and use of the trendzworld.com website (the "Site"). You agree that by accessing the Site, you have read, understood, and agree to be bound by all of these Terms of Service.
+                            These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and WKTrend ("we," "us" or "our"), concerning your access to and use of the wktrend.com website (the "Site"). You agree that by accessing the Site, you have read, understood, and agree to be bound by all of these Terms of Service.
                         </p>
 
                         <h2>2. Intellectual Property Rights</h2>
@@ -34,7 +34,7 @@ export default function TermsPage() {
 
                         <h2>4. Third-Party Data</h2>
                         <p>
-                            TrendzWorld aggregates data from third-party services including but not limited to YouTube, TikTok, Spotify, and Apple Music. We do not claim ownership of this third-party data. By using our Site, you agree to comply with the Terms of Service of these third-party platforms.
+                            WKTrend aggregates data from third-party services including but not limited to YouTube, TikTok, Spotify, and Apple Music. We do not claim ownership of this third-party data. By using our Site, you agree to comply with the Terms of Service of these third-party platforms.
                         </p>
 
                         <h2>5. Term and Termination</h2>

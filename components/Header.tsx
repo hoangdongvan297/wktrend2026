@@ -17,7 +17,7 @@ interface HeaderProps {
     tagline?: string;
 }
 
-export default function Header({ menuItems = [], title = 'TrendzWorld', tagline = 'Analytics' }: HeaderProps) {
+export default function Header({ menuItems = [], title = 'WKTrend', tagline = 'Analytics' }: HeaderProps) {
     const router = useRouter();
     const pathname = usePathname();
     const [selectedCountry, setSelectedCountry] = useState('US');
@@ -92,7 +92,7 @@ export default function Header({ menuItems = [], title = 'TrendzWorld', tagline 
                     </Link>
 
                     {/* Desktop nav */}
-                    <nav className="hidden lg:flex items-center gap-2 ml-auto mr-4 bg-white/50 dark:bg-white/5 px-3 py-1 rounded-2xl border border-black/5 dark:border-white/5 relative">
+                    <nav className="hidden lg:flex items-center gap-1 ml-auto mr-4 bg-white/50 dark:bg-white/5 px-2 py-1 rounded-2xl border border-black/5 dark:border-white/5 relative">
                         {navItems.map((item: any) => {
                             const isActive = pathname === item.href;
                             return (
@@ -100,7 +100,7 @@ export default function Header({ menuItems = [], title = 'TrendzWorld', tagline 
                                     key={item.href}
                                     href={item.href}
                                     className={`
-                                        relative flex items-center gap-2 px-4 py-2 rounded-xl text-[15px] font-bold transition-all duration-300 group
+                                        relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-bold transition-all duration-300 group whitespace-nowrap
                                         ${isActive ? 'text-black dark:text-white' : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-300'}
                                     `}
                                 >

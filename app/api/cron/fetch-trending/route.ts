@@ -6,6 +6,7 @@ import VideoCacheDetails from '@/models/VideoCacheDetails';
 import { SUPPORTED_REGIONS } from '@/config/regions';
 import { calculateVelocityScore } from '@/lib/velocity-calculator';
 import { cache, cacheKeys, cacheTTL } from '@/lib/db/redis';
+import { logActivity } from '@/app/actions/admin-actions';
 
 /**
  * Cron Job: Fetch Trending Videos (with Caching)
@@ -34,6 +35,7 @@ export async function POST(request: NextRequest) {
         }
 
         console.log('🔄 Starting trending videos fetch (cache-aware)...');
+        await logActivity('Scraper Started', 'YouTube Trending fetch initiated (cache-aware mode)', 'info');
 
         await connectDB();
         const youtubeAPI = getYouTubeAPI();
@@ -211,6 +213,13 @@ export async function POST(request: NextRequest) {
             ...stats,
             apiReduction: `${apiReduction}% reduction`
         });
+
+        await logActivity(
+            'Scraper Success',
+            `YouTube Trending fetch completed. Processed ${stats.videosProcessed} videos across ${stats.regions} regions.`,
+            'success',
+            stats
+        );
 
         return NextResponse.json({
             success: true,

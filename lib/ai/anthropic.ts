@@ -95,7 +95,7 @@ export async function generateArticleWithClaude(prompt: ArticlePrompt): Promise<
     });
 
     if (prompt.template === 'top10') {
-        systemPrompt = `You are a senior digital content editor and trend analyst for TrendzWorld.
+        systemPrompt = `You are a senior digital content editor and trend analyst for WKTrend.
 
 CRITICAL REQUIREMENTS:
 - Write in clear, natural, human-like English

@@ -30,7 +30,7 @@ export default function EditPostPage() {
         metaTitle: '',
         metaDescription: '',
         keywords: [] as string[],
-        author: 'TrendzWorld Team'
+        author: 'WKTrend Team'
     });
 
     useEffect(() => {
@@ -164,7 +164,7 @@ export default function EditPostPage() {
                                 />
                                 <div className="flex items-center gap-2 text-sm">
                                     <span className="text-slate-400">Permalink:</span>
-                                    <span className="text-blue-500 underline">trendzworld.com/blog/</span>
+                                    <span className="text-blue-500 underline">wktrend.com/blog/</span>
                                     <input
                                         type="text"
                                         value={formData.slug}

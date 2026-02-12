@@ -51,9 +51,9 @@ async function seed() {
 
         // 1. Initial Settings
         const initialSettings = [
-            { key: 'site_title', value: 'TrendzWorld', group: 'general', description: 'Main title of the website' },
+            { key: 'site_title', value: 'WKTrend', group: 'general', description: 'Main title of the website' },
             { key: 'site_tagline', value: 'Viral Intelligence', group: 'general', description: 'Tagline shown in logos and footer' },
-            { key: 'contact_email', value: 'contact@trendzworld.com', group: 'general' },
+            { key: 'contact_email', value: 'contact@wktrend.com', group: 'general' },
             { key: 'social_youtube', value: '#', group: 'social' },
             { key: 'social_instagram', value: '#', group: 'social' },
             { key: 'social_github', value: '#', group: 'social' },
