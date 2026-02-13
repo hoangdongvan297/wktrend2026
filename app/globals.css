@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN SYSTEM - TrendzWorld v2.0
+   Theme: Aurora Glass (Sleek & Glossy)
+   ============================================ */
+
+:root {
+  /* Social Brand Colors */
+  --youtube: #FF0000;
+  --facebook: #1877F2;
+  --tiktok-cyan: #00f2ea;
+  --tiktok-pink: #ff0050;
+  --insta-grad-1: #833AB4;
+  --insta-grad-2: #FD1D1D;
+  --insta-grad-3: #F77737;
+
+  /* Modern Palette */
+  --bg-app: #f2f4f8;
+  /* Very light cool grey */
+  --text-main: #1a1a1a;
+  --text-muted: #666666;
+
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --gloss-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.1) 100%);
+
+  /* Animation */
+  --ease-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  /* Moving Aurora Gradient Background */
+  background-image:
+    radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+  background-image:
+    radial-gradient(at 40% 20%, rgba(24, 119, 242, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(255, 0, 80, 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(0, 242, 234, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+  font-family: var(--font-inter), -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   GLASS UTILS
+   ============================================ */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.02),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.glossy-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  /* Soft diffuse shadow */
+  transition: all 0.4s var(--ease-elastic);
+  position: relative;
+  overflow: hidden;
+}
+
+.glossy-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0) 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glossy-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+/* ============================================
+   TEXT & TYPOGRAPHY
+   ============================================ */
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #FF0000, #F77737, #833AB4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.container-custom {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

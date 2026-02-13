@@ -1,0 +1,52 @@
+[2026-02-07T13:32:29.035Z] ❌ Error scraping Forbes: Failed to fetch Forbes page: 404 Not Found
+[2026-02-07T13:33:10.938Z] ❌ Error scraping Forbes: Failed to fetch Forbes page: 404 Not Found
+[2026-02-07T13:33:35.923Z] 🌐 Google test: 200 OK
+[2026-02-07T13:33:36.719Z] ❌ Error scraping Forbes: Failed to fetch Forbes page: 404 Not Found
+[2026-02-07T13:33:57.139Z] 🌐 Google test: 200 OK
+[2026-02-07T13:33:57.910Z] ❌ Error scraping Forbes: Failed to fetch Forbes page: 404 Not Found. Google status: 200 OK
+[2026-02-07T13:42:14.958Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:42:16.323Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:42:16.415Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:42:17.071Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:42:22.831Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:42:24.104Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:42:47.572Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:42:48.231Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:43:35.101Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:43:36.315Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:43:59.082Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:43:59.727Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:44:17.783Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:44:18.437Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:44:40.514Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:44:41.232Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:45:20.784Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:45:21.465Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:45:24.014Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:45:24.680Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:45:52.437Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:45:53.125Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:46:05.636Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:46:06.854Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:46:26.927Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:46:27.606Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:47:19.143Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:47:19.909Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:48:07.747Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:48:09.047Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:48:25.969Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/curry.json
+[2026-02-07T13:48:26.672Z] ❌ Error scraping Forbes: Failed to fetch Forbes API: 500 Internal Server Error
+[2026-02-07T13:58:28.840Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/true.json
+[2026-02-07T13:58:29.563Z] ❌ Structure mismatch in Forbes API response. Keys: personList
+[2026-02-07T13:58:29.565Z] ❌ Error scraping Forbes: Billionaires data not found in API response structure
+[2026-02-07T13:59:03.438Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/true.json
+[2026-02-07T13:59:05.886Z] ❌ Structure mismatch in Forbes API response. Keys: personList
+[2026-02-07T13:59:05.888Z] ❌ Error scraping Forbes: Billionaires data not found in API response structure
+[2026-02-07T14:00:47.304Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/true.json
+[2026-02-07T14:00:49.350Z] ✅ Parsed 3187 billionaires from JSON API
+[2026-02-07T14:02:08.396Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/true.json
+[2026-02-07T14:02:09.382Z] ✅ Parsed 3187 billionaires from JSON API
+[2026-02-08T02:09:54.829Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/true.json
+[2026-02-08T02:09:56.154Z] ✅ Parsed 3187 billionaires from JSON API
+[2026-02-13T07:10:50.915Z] 🌐 Fetching JSON from: https://www.forbes.com/forbesapi/person/rtb/0/-1/true.json
+[2026-02-13T07:10:54.224Z] ✅ Parsed 3203 billionaires from JSON API

@@ -1,0 +1,11 @@
+
+
+
+{
+ "resultCount":1,
+ "results": [
+{"wrapperType":"track", "kind":"song", "artistId":1459318018, "collectionId":1860817011, "trackId":1860817327, "artistName":"VSTRA & Tyronee", "collectionName":"Triệu (Phase 1 of 3)", "trackName":"Ai Ngoài Anh", "collectionCensoredName":"Triệu (Phase 1 of 3)", "trackCensoredName":"Ai Ngoài Anh", "collectionArtistName":"VSTRA, Tyronee & TGSN", "artistViewUrl":"https://music.apple.com/vn/artist/vstra/1459318018?uo=4", "collectionViewUrl":"https://music.apple.com/vn/album/ai-ngo%C3%A0i-anh/1860817011?i=1860817327&uo=4", "trackViewUrl":"https://music.apple.com/vn/album/ai-ngo%C3%A0i-anh/1860817011?i=1860817327&uo=4", 
+"previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/dc/36/acdc36f0-e7dc-0f76-e10f-499dd3b072ce/mzaf_8182524974022491967.plus.aac.p.m4a", "artworkUrl30":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c9/a5/18/c9a51843-4036-afe7-659b-4408ac7ec065/199806596920.jpg/30x30bb.jpg", "artworkUrl60":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c9/a5/18/c9a51843-4036-afe7-659b-4408ac7ec065/199806596920.jpg/60x60bb.jpg", "artworkUrl100":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c9/a5/18/c9a51843-4036-afe7-659b-4408ac7ec065/199806596920.jpg/100x100bb.jpg", "collectionPrice":49000.00, "trackPrice":5000.00, "releaseDate":"2025-12-20T12:00:00Z", "collectionExplicitness":"explicit", "trackExplicitness":"notExplicit", "discCount":1, "discNumber":1, "trackCount":16, "trackNumber":14, "trackTimeMillis":199000, "country":"VNM", "currency":"VND", "primaryGenreName":"Pop", "isStreamable":true}]
+}
+
+
