@@ -1,19 +1,19 @@
 import { Metadata } from 'next';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-const siteName = 'WKTrend';
-const siteDescription = 'Track viral videos across 30 countries. Analyze growth velocity, discover trending content, and stay ahead of the curve with real-time video analytics.';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+const siteName = process.env.NEXT_PUBLIC_APP_NAME || 'TrendzWorld';
+const siteDescription = 'Track viral videos, creator momentum, music charts, and global trend velocity with daily editorial analysis and real-time discovery tools.';
 
 export const defaultMetadata: Metadata = {
     title: {
-        default: `${siteName} - YouTube Trending Analytics`,
-        template: `%s | ${siteName}`,
+        default: `${siteName} - Global Trend Intelligence`,
+        template: `%s`,
     },
     description: siteDescription,
-    keywords: ['YouTube trending', 'viral videos', 'video analytics', 'trending analysis', 'velocity tracking', 'YouTube statistics'],
-    authors: [{ name: 'WKTrend Team' }],
-    creator: 'WKTrend',
-    publisher: 'WKTrend',
+    keywords: ['YouTube trending', 'viral videos', 'trend analysis', 'AI trend discovery', 'creator analytics', 'music charts', 'velocity tracking'],
+    authors: [{ name: 'TrendzWorld Editorial Team', url: siteUrl }],
+    creator: 'TrendzWorld',
+    publisher: 'TrendzWorld',
     metadataBase: new URL(siteUrl),
     alternates: {
         canonical: './',
@@ -27,7 +27,7 @@ export const defaultMetadata: Metadata = {
         locale: 'en_US',
         url: siteUrl,
         siteName,
-        title: `${siteName} - YouTube Trending Analytics`,
+        title: `${siteName} - Global Trend Intelligence`,
         description: siteDescription,
         images: [
             {
@@ -40,10 +40,10 @@ export const defaultMetadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: `${siteName} - YouTube Trending Analytics`,
+        title: `${siteName} - Global Trend Intelligence`,
         description: siteDescription,
         images: [`${siteUrl}/og-image.jpg`],
-        creator: '@wktrend',
+        creator: '@trendzworld',
     },
     robots: {
         index: true,
@@ -61,7 +61,7 @@ export const defaultMetadata: Metadata = {
 /**
  * Generate metadata with Canonical and Alternates
  */
-export function getLocalizedMetadata(path: string, locale: string = 'en'): Metadata {
+export function getLocalizedMetadata(path: string): Metadata {
     const baseUrl = siteUrl;
     const fullPath = path.startsWith('/') ? path : `/${path}`;
 
@@ -85,19 +85,22 @@ export function generateArticleMetadata({
     slug,
     publishedAt,
     imageUrl,
+    tags,
 }: {
     title: string;
     description: string;
     slug: string;
     publishedAt: string;
     imageUrl?: string;
+    tags?: string[];
 }): Metadata {
     const url = `${siteUrl}/blog/${slug}`;
     const image = imageUrl || `${siteUrl}/og-image.jpg`;
 
     return {
-        title,
+        title: `${title} | ${siteName}`,
         description,
+        keywords: tags,
         alternates: {
             canonical: url,
         },
@@ -107,6 +110,9 @@ export function generateArticleMetadata({
             title,
             description,
             publishedTime: publishedAt,
+            authors: [`${siteUrl}/about`],
+            section: tags?.[0],
+            tags,
             images: [
                 {
                     url: image,
@@ -121,6 +127,17 @@ export function generateArticleMetadata({
             title,
             description,
             images: [image],
+        },
+        robots: {
+            index: true,
+            follow: true,
+            googleBot: {
+                index: true,
+                follow: true,
+                'max-video-preview': -1,
+                'max-image-preview': 'large',
+                'max-snippet': -1,
+            },
         },
     };
 }
@@ -185,13 +202,13 @@ export function generateBreadcrumbSchema(items: { name: string; item: string }[]
 export function generateOrganizationSchema() {
     return {
         '@context': 'https://schema.org',
-        '@type': 'Organization',
+        '@type': 'NewsMediaOrganization',
         name: siteName,
         url: siteUrl,
         logo: `${siteUrl}/logo.png`,
+        description: siteDescription,
         sameAs: [
-            'https://twitter.com/wktrend',
-            'https://github.com/wktrend',
+            'https://twitter.com/trendzworld',
         ],
     };
 }
@@ -206,6 +223,10 @@ export function generateArticleSchema({
     publishedAt,
     modifiedAt,
     imageUrl,
+    authorName,
+    category,
+    keywords,
+    wordCount,
 }: {
     title: string;
     description: string;
@@ -213,21 +234,31 @@ export function generateArticleSchema({
     publishedAt: string;
     modifiedAt?: string;
     imageUrl?: string;
+    authorName?: string;
+    category?: string;
+    keywords?: string[];
+    wordCount?: number;
 }) {
     const url = `${siteUrl}/blog/${slug}`;
     const image = imageUrl || `${siteUrl}/og-image.jpg`;
 
     return {
         '@context': 'https://schema.org',
-        '@type': 'Article',
+        '@type': 'BlogPosting',
         headline: title,
         description,
         image,
         datePublished: publishedAt,
         dateModified: modifiedAt || publishedAt,
+        inLanguage: 'en-US',
+        isAccessibleForFree: true,
+        articleSection: category,
+        keywords,
+        wordCount,
         author: {
-            '@type': 'Person',
-            name: 'WKTrend Editorial',
+            '@type': 'Organization',
+            name: authorName || 'TrendzWorld Editorial Team',
+            url: `${siteUrl}/about`,
         },
         publisher: {
             '@type': 'Organization',
@@ -240,6 +271,50 @@ export function generateArticleSchema({
         mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': url,
+        },
+    };
+}
+
+export function generateFAQSchema(faqs: { question: string; answer: string }[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+            },
+        })),
+    };
+}
+
+export function generateEmbeddedVideoSchema({
+    videoId,
+    name,
+    description,
+}: {
+    videoId: string;
+    name: string;
+    description: string;
+}) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name,
+        description,
+        thumbnailUrl: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
+        embedUrl: `https://www.youtube.com/embed/${videoId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${videoId}`,
+        uploadDate: new Date().toISOString(),
+        publisher: {
+            '@type': 'Organization',
+            name: siteName,
+            logo: {
+                '@type': 'ImageObject',
+                url: `${siteUrl}/logo.png`,
+            },
         },
     };
 }
@@ -303,7 +378,7 @@ export function generatePersonSchema({
 /**
  * Generate ItemList structured data (for Lists/Rankings)
  */
-export function generateItemListSchema(items: any[], name: string) {
+export function generateItemListSchema(items: unknown[], name: string) {
     return {
         '@context': 'https://schema.org',
         '@type': 'ItemList',

@@ -6,10 +6,11 @@ import { Play } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { generateVideoSchema } from '@/lib/metadata';
 import StructuredData from './StructuredData';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 interface VideoProps {
-    id?: string | { videoId: string } | any;
+    id?: string | { videoId: string };
+    channelAvatar?: string | null;
     snippet?: {
         title?: string;
         channelTitle?: string;
@@ -54,6 +55,7 @@ export default function VideoCard({ video, rank, region, priority }: { video: Vi
         : 'recently';
 
     const displayThumbnail = video.snippet?.thumbnails?.high?.url || video.snippet?.thumbnails?.medium?.url || video.snippet?.thumbnails?.default?.url || '/video-placeholder.svg';
+    const channelAvatar = video.channelAvatar;
 
     const createSlug = (title: string, id: string) => {
         const cleanTitle = (title || 'video')
@@ -90,6 +92,7 @@ export default function VideoCard({ video, rank, region, priority }: { video: Vi
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     priority={priority}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
                 />
 
                 {/* Rank Badge - Holographic Glass Design (v6) */}
@@ -166,10 +169,10 @@ export default function VideoCard({ video, rank, region, priority }: { video: Vi
                 {/* Avatar with Glow */}
                 <div className="flex-shrink-0 relative group/avatar">
                     <div className="absolute -inset-1 bg-gradient-to-tr from-red-500 to-purple-600 rounded-full blur-[4px] opacity-0 group-hover/avatar:opacity-40 transition-opacity duration-300" />
-                    {(video as any).channelAvatar ? (
+                    {channelAvatar ? (
                         <div className="w-11 h-11 rounded-full overflow-hidden shadow-md border-2 border-white relative z-10 transition-transform duration-300 group-hover/avatar:scale-105">
                             <Image
-                                src={(video as any).channelAvatar}
+                                src={channelAvatar}
                                 alt={video.snippet?.channelTitle || 'Channel'}
                                 width={44}
                                 height={44}

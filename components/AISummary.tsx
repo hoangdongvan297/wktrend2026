@@ -32,7 +32,7 @@ export default function AISummary({ videoTitle, description }: AISummaryProps) {
                 <Sparkles className="w-5 h-5 text-neon-purple" />
                 <h3 className="text-lg font-bold text-white">AI Summary</h3>
                 <span className="ml-auto text-xs px-2 py-1 rounded-full bg-gradient-primary text-white">
-                    GPT-4
+                    OpenRouter
                 </span>
             </div>
 

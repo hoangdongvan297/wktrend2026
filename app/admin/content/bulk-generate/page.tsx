@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Zap, Globe, Sparkles, Loader2, CheckCircle, XCircle } from 'lucide-react';
+import { Zap, Globe, Loader2, CheckCircle, XCircle } from 'lucide-react';
 import { generateArticleAction } from '@/app/actions/ai-content-actions';
 import { COUNTRIES } from '@/lib/constants';
 import { useRouter } from 'next/navigation';
@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation';
 interface GenerationTask {
     id: string;
     region: string;
-    provider: 'claude' | 'gpt4' | 'grok';
+    provider: 'openrouter';
     status: 'pending' | 'generating' | 'success' | 'error';
     articleId?: string;
     title?: string;
@@ -19,11 +19,6 @@ interface GenerationTask {
 export default function BulkGeneratePage() {
     const router = useRouter();
     const [selectedRegions, setSelectedRegions] = useState<string[]>(['US', 'GB', 'IN']);
-    const [providerDistribution, setProviderDistribution] = useState({
-        claude: 50,
-        gpt4: 30,
-        grok: 20
-    });
     const [isGenerating, setIsGenerating] = useState(false);
     const [tasks, setTasks] = useState<GenerationTask[]>([]);
     const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
@@ -44,13 +39,6 @@ export default function BulkGeneratePage() {
         setSelectedRegions([]);
     };
 
-    const assignProvider = (index: number): 'claude' | 'gpt4' | 'grok' => {
-        const rand = Math.random() * 100;
-        if (rand < providerDistribution.claude) return 'claude';
-        if (rand < providerDistribution.claude + providerDistribution.gpt4) return 'gpt4';
-        return 'grok';
-    };
-
     const startBulkGeneration = async () => {
         if (selectedRegions.length === 0) {
             alert('Please select at least one region');
@@ -61,10 +49,10 @@ export default function BulkGeneratePage() {
         setCurrentTaskIndex(0);
 
         // Create tasks
-        const newTasks: GenerationTask[] = selectedRegions.map((region, index) => ({
+        const newTasks: GenerationTask[] = selectedRegions.map((region) => ({
             id: `${region}-${Date.now()}`,
             region,
-            provider: assignProvider(index),
+            provider: 'openrouter',
             status: 'pending'
         }));
 
@@ -82,7 +70,7 @@ export default function BulkGeneratePage() {
 
             try {
                 const result = await generateArticleAction({
-                    provider: task.provider,
+                    provider: 'openrouter',
                     template: 'top10',
                     region: task.region,
                     videoCount: 10
@@ -166,70 +154,6 @@ export default function BulkGeneratePage() {
                                     <div className="text-xs font-semibold">{country.code}</div>
                                 </button>
                             ))}
-                        </div>
-                    </div>
-
-                    {/* Provider Distribution */}
-                    <div className="space-y-4">
-                        <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-                            <Sparkles className="w-5 h-5" />
-                            AI Provider Distribution
-                        </h2>
-
-                        <div className="glass-dark p-6 rounded-2xl space-y-4">
-                            <div className="space-y-2">
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-white font-semibold">Claude</span>
-                                    <span className="text-slate-400">{providerDistribution.claude}%</span>
-                                </div>
-                                <input
-                                    type="range"
-                                    min="0"
-                                    max="100"
-                                    value={providerDistribution.claude}
-                                    onChange={(e) => setProviderDistribution(prev => ({
-                                        ...prev,
-                                        claude: parseInt(e.target.value)
-                                    }))}
-                                    className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer"
-                                />
-                            </div>
-
-                            <div className="space-y-2">
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-white font-semibold">GPT-4</span>
-                                    <span className="text-slate-400">{providerDistribution.gpt4}%</span>
-                                </div>
-                                <input
-                                    type="range"
-                                    min="0"
-                                    max="100"
-                                    value={providerDistribution.gpt4}
-                                    onChange={(e) => setProviderDistribution(prev => ({
-                                        ...prev,
-                                        gpt4: parseInt(e.target.value)
-                                    }))}
-                                    className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer"
-                                />
-                            </div>
-
-                            <div className="space-y-2">
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-white font-semibold">Grok</span>
-                                    <span className="text-slate-400">{providerDistribution.grok}%</span>
-                                </div>
-                                <input
-                                    type="range"
-                                    min="0"
-                                    max="100"
-                                    value={providerDistribution.grok}
-                                    onChange={(e) => setProviderDistribution(prev => ({
-                                        ...prev,
-                                        grok: parseInt(e.target.value)
-                                    }))}
-                                    className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer"
-                                />
-                            </div>
                         </div>
                     </div>
 

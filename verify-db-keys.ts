@@ -7,7 +7,7 @@ const MONGODB_URI = 'mongodb://127.0.0.1:27017/trendzworld';
 interface IAPIKey extends Document {
     name: string;
     key: string;
-    provider: 'youtube' | 'openai' | 'anthropic' | 'xai';
+    provider: 'youtube' | 'openrouter' | 'tiktok' | 'spotify' | 'rapidapi' | 'apple-music';
     quotaUsed: number;
     quotaLimit: number;
     isActive: boolean;

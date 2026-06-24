@@ -16,7 +16,8 @@ export interface IArticle extends Document {
     tags: string[];
 
     // AI Generated metadata
-    generatedBy?: 'gpt4' | 'claude' | 'grok' | 'manual';
+    generatedBy?: 'openrouter' | 'manual';
+    aiModel?: string;
     relatedVideos: string[];
 
     // SEO
@@ -75,8 +76,11 @@ const ArticleSchema = new Schema<IArticle>(
         },
         generatedBy: {
             type: String,
-            enum: ['gpt4', 'claude', 'grok', 'manual'],
+            enum: ['openrouter', 'manual'],
             default: 'manual',
+        },
+        aiModel: {
+            type: String,
         },
         relatedVideos: {
             type: [String],

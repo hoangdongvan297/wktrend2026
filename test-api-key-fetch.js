@@ -1,6 +1,6 @@
 /**
- * Direct Test - Anthropic API Key
- * This tests if we can fetch the API key from database
+ * Direct Test - OpenRouter API Key
+ * Checks whether an active OpenRouter key is available in the database.
  */
 
 const mongoose = require('mongoose');
@@ -18,25 +18,25 @@ const APIKey = mongoose.models.APIKey || mongoose.model('APIKey', APIKeySchema);
 
 async function testAPIKeyFetch() {
     try {
-        console.log('🔌 Connecting to MongoDB...');
+        console.log('Connecting to MongoDB...');
         await mongoose.connect(MONGODB_URI);
-        console.log('✅ Connected to MongoDB');
+        console.log('Connected to MongoDB');
 
-        console.log('🔍 Searching for Anthropic API key...');
+        console.log('Searching for OpenRouter API key...');
         const dbKey = await APIKey.findOne({
-            provider: 'anthropic',
+            provider: 'openrouter',
             isActive: true
         }).sort({ createdAt: -1 });
 
         if (dbKey) {
-            console.log('✅ Found Anthropic API key in database!');
+            console.log('Found OpenRouter API key in database');
             console.log('   Provider:', dbKey.provider);
             console.log('   Key length:', dbKey.key?.length);
             console.log('   Key preview:', dbKey.key?.substring(0, 20) + '...');
             console.log('   Is Active:', dbKey.isActive);
             console.log('   Created:', dbKey.createdAt);
         } else {
-            console.log('❌ No Anthropic API key found in database');
+            console.log('No OpenRouter API key found in database');
             console.log('   Checking all API keys...');
             const allKeys = await APIKey.find({});
             console.log(`   Total keys in database: ${allKeys.length}`);
@@ -46,9 +46,9 @@ async function testAPIKeyFetch() {
         }
 
         await mongoose.disconnect();
-        console.log('✅ Test complete');
+        console.log('Test complete');
     } catch (error) {
-        console.error('❌ Error:', error.message);
+        console.error('Error:', error.message);
         console.error(error.stack);
         process.exit(1);
     }

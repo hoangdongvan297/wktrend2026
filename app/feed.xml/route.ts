@@ -3,8 +3,31 @@ import { getRecentArticles } from '@/app/actions/article-actions';
 
 export const dynamic = 'force-dynamic';
 
+type FeedArticle = {
+    title: string;
+    slug: string;
+    publishedAt?: string | Date;
+};
+
+type FeedVideo = {
+    id?: string | { videoId?: string };
+    snippet?: {
+        title?: string;
+        description?: string;
+        publishedAt?: string;
+    };
+};
+
+type FeedItem = {
+    title: string;
+    link: string;
+    description: string;
+    pubDate: string;
+    guid: string;
+};
+
 export async function GET() {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
     // Fetch top 10 trending videos for US as a global sample
     const { videos } = await getTrendingVideosAction('US');
@@ -13,21 +36,24 @@ export async function GET() {
     // Fetch top 10 recent articles
     const recentArticles = await getRecentArticles(10);
 
-    const items = [
-        ...recentArticles.map((article: any) => ({
+    const items: FeedItem[] = [
+        ...(recentArticles as FeedArticle[]).map((article) => ({
             title: article.title,
             link: `${siteUrl}/blog/${article.slug}`,
             description: `Read our latest article: ${article.title}`,
-            pubDate: new Date(article.publishedAt).toUTCString(),
+            pubDate: new Date(article.publishedAt || Date.now()).toUTCString(),
             guid: `${siteUrl}/blog/${article.slug}`,
         })),
-        ...recentVideos.map((video: any) => ({
-            title: video.snippet.title,
-            link: `${siteUrl}/video/${video.id}`,
-            description: video.snippet.description.substring(0, 200) + '...',
-            pubDate: new Date(video.snippet.publishedAt).toUTCString(),
-            guid: `${siteUrl}/video/${video.id}`,
-        })),
+        ...(recentVideos as FeedVideo[]).map((video) => {
+            const videoId = typeof video.id === 'string' ? video.id : video.id?.videoId || '';
+            return {
+                title: video.snippet?.title || 'Trending video',
+                link: `${siteUrl}/video/${videoId}`,
+                description: `${video.snippet?.description?.substring(0, 200) || 'Trending video on TrendzWorld'}...`,
+                pubDate: new Date(video.snippet?.publishedAt || Date.now()).toUTCString(),
+                guid: `${siteUrl}/video/${videoId}`,
+            };
+        }),
     ];
 
     // Sort combined items by pubDate descending

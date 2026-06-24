@@ -43,7 +43,7 @@ These trending videos showcase the diverse and dynamic nature of YouTube content
         status: "published",
         publishedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
         viewCount: 15420,
-        generatedBy: "claude",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Top 10 Viral Videos Taking Over YouTube Right Now",
         metaDescription: "Discover the most trending videos breaking the internet this week. From music to gaming, these viral hits are dominating YouTube.",
@@ -78,7 +78,7 @@ Gaming content continues to evolve and captivate audiences worldwide. The divers
         status: "published",
         publishedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 days ago
         viewCount: 8750,
-        generatedBy: "gpt4",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Gaming Trends: Top Videos This Week",
         metaDescription: "Explore the hottest gaming videos trending on YouTube this week, from esports highlights to new game releases.",
@@ -113,7 +113,7 @@ The music industry's embrace of YouTube as a primary platform continues to creat
         status: "published",
         publishedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
         viewCount: 22100,
-        generatedBy: "grok",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Music Videos Breaking YouTube Records",
         metaDescription: "Discover which music videos are breaking records on YouTube this week. From viral hits to chart-toppers.",
@@ -148,7 +148,7 @@ Sports continue to provide moments of pure excitement and emotion that unite peo
         status: "published",
         publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
         viewCount: 12300,
-        generatedBy: "claude",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Viral Sports Highlights This Week",
         metaDescription: "Watch the most incredible sports moments that went viral on YouTube this week. Unforgettable highlights and amazing plays.",
@@ -183,7 +183,7 @@ YouTube has become the go-to platform for tech enthusiasts seeking reliable info
         status: "published",
         publishedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000), // 4 days ago
         viewCount: 9800,
-        generatedBy: "gpt4",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Tech Reviews Trending on YouTube",
         metaDescription: "Explore the latest tech reviews and gadget unboxings dominating YouTube trends. Expert analysis and honest opinions.",
@@ -218,7 +218,7 @@ The democratization of news through YouTube ensures diverse voices and perspecti
         status: "published",
         publishedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000), // 6 days ago
         viewCount: 18900,
-        generatedBy: "grok",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Breaking News Videos on YouTube",
         metaDescription: "Stay informed with the latest breaking news videos trending on YouTube. Global coverage and expert analysis.",
@@ -253,7 +253,7 @@ YouTube's educational content proves that learning can be both fun and viral, re
         status: "published",
         publishedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 7 days ago
         viewCount: 11200,
-        generatedBy: "claude",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Viral Educational Videos on YouTube",
         metaDescription: "Discover educational content that's going viral on YouTube. Learn while being entertained with these trending videos.",
@@ -288,7 +288,7 @@ Comedy on YouTube continues to evolve, providing much-needed laughter and entert
         status: "draft",
         publishedAt: new Date(),
         viewCount: 0,
-        generatedBy: "gpt4",
+        generatedBy: "openrouter",
         author: "AI Content Team",
         metaTitle: "Viral Comedy Sketches on YouTube",
         metaDescription: "Laugh out loud with these comedy sketches taking over social media. The funniest viral videos on YouTube.",
@@ -316,14 +316,14 @@ async function createSampleArticles() {
         console.log('📊 Sample Articles Summary:');
         console.log('─────────────────────────────────────────────────');
 
-        const providers = { claude: 0, gpt4: 0, grok: 0 };
+        const providers = { openrouter: 0 };
         const categories = {};
         let totalViews = 0;
         let published = 0;
         let drafts = 0;
 
         results.forEach(article => {
-            providers[article.generatedBy as keyof typeof providers]++;
+                providers.openrouter++;
             categories[article.category] = (categories[article.category] || 0) + 1;
             totalViews += article.viewCount;
             if (article.status === 'published') published++;
@@ -335,9 +335,7 @@ async function createSampleArticles() {
         console.log(`   Drafts: ${drafts}`);
 
         console.log(`\n🤖 AI Providers:`);
-        console.log(`   Claude: ${providers.claude} articles`);
-        console.log(`   GPT-4: ${providers.gpt4} articles`);
-        console.log(`   Grok: ${providers.grok} articles`);
+        console.log(`   OpenRouter: ${providers.openrouter} articles`);
 
         console.log(`\n📂 Categories:`);
         Object.entries(categories).forEach(([cat, count]) => {

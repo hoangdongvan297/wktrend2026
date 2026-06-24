@@ -1,7 +1,13 @@
 import { MetadataRoute } from 'next';
 import { COUNTRIES } from '@/lib/constants';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+
+type SitemapVideo = {
+    videoId: string;
+    title: string;
+    lastSeenTrending?: Date;
+};
 
 // Helper to create SEO-friendly slug
 function createVideoSlug(title: string, videoId: string): string {
@@ -57,17 +63,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ]);
 
     // 3. Blog Articles
-    const blogSlugs = [
-        'top-10-trending-videos-week',
-        'viral-videos-trending-2024',
-    ];
+    let blogRoutes: MetadataRoute.Sitemap = [];
 
-    const blogRoutes = blogSlugs.map((slug) => ({
-        url: `${siteUrl}/blog/${slug}`,
-        lastModified,
-        changeFrequency: 'weekly' as const,
-        priority: 0.6,
-    }));
+    try {
+        const { default: Article } = await import('@/models/Article');
+        const { default: dbConnect } = await import('@/lib/db/mongodb');
+
+        await dbConnect();
+
+        const publishedArticles = await Article.find({ status: 'published' })
+            .select('slug updatedAt publishedAt')
+            .limit(10000)
+            .sort({ publishedAt: -1 })
+            .lean();
+
+        blogRoutes = publishedArticles.map((article) => ({
+            url: `${siteUrl}/blog/${article.slug}`,
+            lastModified: article.updatedAt || article.publishedAt || lastModified,
+            changeFrequency: 'weekly' as const,
+            priority: 0.7,
+        }));
+    } catch (error) {
+        console.error('Error generating blog sitemap:', error);
+    }
 
     // 4. Video URLs from cache (last 30 days trending)
     let videoRoutes: MetadataRoute.Sitemap = [];
@@ -88,7 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             .sort({ lastSeenTrending: -1 })
             .lean();
 
-        videoRoutes = recentVideos.map((video: any) => {
+        videoRoutes = (recentVideos as SitemapVideo[]).map((video) => {
             const slug = createVideoSlug(video.title, video.videoId);
             return {
                 url: `${siteUrl}/video/${slug}`,

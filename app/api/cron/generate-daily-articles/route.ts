@@ -13,7 +13,6 @@ import { generateArticleAction } from '@/app/actions/ai-content-actions';
  */
 
 const TOP_REGIONS = ['US', 'GB', 'IN', 'BR', 'JP'];
-const AI_PROVIDERS = ['claude', 'gpt4', 'grok'] as const;
 
 export async function GET(request: NextRequest) {
     try {
@@ -28,13 +27,11 @@ export async function GET(request: NextRequest) {
         console.log('🤖 Starting daily article generation...');
 
         const results = [];
-        let providerIndex = 0;
-
         // Generate 1 article per region
         for (const region of TOP_REGIONS) {
-            const provider = AI_PROVIDERS[providerIndex % AI_PROVIDERS.length];
+            const provider = 'openrouter' as const;
 
-            console.log(`📝 Generating article for ${region} using ${provider.toUpperCase()}...`);
+            console.log(`📝 Generating article for ${region} using OpenRouter free models...`);
 
             try {
                 const result = await generateArticleAction({
@@ -72,8 +69,6 @@ export async function GET(request: NextRequest) {
                     error: error.message
                 });
             }
-
-            providerIndex++;
         }
 
         const successCount = results.filter(r => r.success).length;

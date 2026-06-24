@@ -92,7 +92,7 @@ async function testArticleGeneration() {
         console.log('   Testing generation parameters...');
 
         const params = {
-            provider: 'claude' as const,
+            provider: 'openrouter' as const,
             template: 'top10' as const,
             region: 'US',
             category: undefined,
@@ -107,7 +107,7 @@ async function testArticleGeneration() {
         console.log('   ⚠️  Skipping actual generation to avoid API costs');
         console.log('   ✅ Generation parameters validated');
 
-        // Uncomment to test actual generation (will use API credits)
+        // Uncomment to test actual generation
         // const result = await generateArticleAction(params);
         // if (result.error) {
         //     console.error('   ❌ Generation failed:', result.error);

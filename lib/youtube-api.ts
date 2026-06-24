@@ -13,16 +13,23 @@ class YouTubeAPIManager {
     private currentKeyIndex: number = 0;
     private readonly DAILY_QUOTA_LIMIT = 10000;
     private initialized: boolean = false;
+    private initializedAt: number = 0;
+    private readonly KEY_TTL_MS = 60 * 1000; // Re-read keys from DB at most once per minute
     private dbKeys: IAPIKey[] = [];
 
     constructor() {
     }
 
     /**
-     * Initialize keys from database or file
+     * Initialize keys from database or file.
+     * Keys are refreshed every KEY_TTL_MS so that adding/removing keys in the
+     * admin panel takes effect without restarting the server.
      */
     private async ensureInitialized() {
-        if (this.initialized) return;
+        if (this.initialized && (Date.now() - this.initializedAt) < this.KEY_TTL_MS) return;
+
+        // Reset before refreshing so removed/deactivated keys are dropped
+        this.dbKeys = [];
 
         try {
             await dbConnect();
@@ -64,7 +71,6 @@ class YouTubeAPIManager {
                 process.env.YOUTUBE_API_KEY_1,
                 process.env.YOUTUBE_API_KEY_2,
                 process.env.YOUTUBE_API_KEY_3,
-                'AIzaSyCj4yt76cSV3hAr6IXdYVprLFUaNhMmbW4' // Hardcoded fallback for emergency
             ].filter(Boolean) as string[];
 
             if (envKeys.length > 0) {
@@ -78,7 +84,13 @@ class YouTubeAPIManager {
             }
         }
 
+        // Guard against a stale rotation index after the key set shrank
+        if (this.currentKeyIndex >= this.dbKeys.length) {
+            this.currentKeyIndex = 0;
+        }
+
         this.initialized = true;
+        this.initializedAt = Date.now();
         console.log(`✅ Initialized ${this.dbKeys.length} YouTube API key(s). Source: ${this.dbKeys.length > 0 ? (this.dbKeys[0] as any)._id ? 'DB/File' : 'Env Vars' : 'NONE'}`);
         if (this.dbKeys.length > 0) console.log(`Active Key (masked): ${this.dbKeys[0].key.substring(0, 8)}...`);
     }

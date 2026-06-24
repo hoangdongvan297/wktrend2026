@@ -27,7 +27,7 @@
 - Historical data analysis
 
 ### 🤖 AI Content Generation
-- Automatic article writing with GPT-4, Claude, and Grok
+- Automatic article writing with OpenRouter free models
 - "Top 10 Trending" weekly summaries
 - Category-specific trend reports
 
@@ -57,9 +57,7 @@
 
 ### APIs & Services
 - **YouTube Data API v3** - Trending videos data
-- **OpenAI (GPT-4)** - AI article generation
-- **Anthropic (Claude)** - Alternative AI provider
-- **xAI (Grok)** - Third AI option
+- **OpenRouter** - AI article generation using free model fallbacks
 
 ---
 
@@ -95,10 +93,8 @@
    YOUTUBE_API_KEY_2=your_youtube_api_key_2
    YOUTUBE_API_KEY_3=your_youtube_api_key_3
 
-   # AI API Keys
-   OPENAI_API_KEY=your_openai_api_key
-   ANTHROPIC_API_KEY=your_anthropic_api_key
-   XAI_API_KEY=your_xai_api_key
+   # AI API Key
+   OPENROUTER_API_KEY=your_openrouter_api_key
 
    # Database (Local MongoDB)
    MONGODB_URI=mongodb://localhost:27017/wktrend
@@ -136,10 +132,8 @@ wktrend/
 │   └── VideoCard.tsx         # Video card component
 │
 ├── lib/                       # Utilities & helpers
-│   ├── ai/                   # AI providers
-│   │   ├── openai.ts        # GPT-4 integration
-│   │   ├── anthropic.ts     # Claude integration
-│   │   └── grok.ts          # Grok integration
+│   ├── ai/                   # AI provider
+│   │   └── openrouter.ts    # OpenRouter free model integration
 │   ├── db/                   # Database utilities
 │   │   ├── mongodb.ts       # MongoDB connection
 │   │   └── redis.ts         # Redis caching
@@ -228,7 +222,7 @@ crontab -e
 - [x] Database models
 
 ### Phase 2 ✅ (Completed)
-- [x] AI providers (GPT-4, Claude, Grok)
+- [x] AI provider (OpenRouter free models)
 - [x] Cron jobs for data collection
 - [x] Velocity calculator
 

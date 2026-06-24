@@ -10,10 +10,11 @@ export default async function ContentAnalyticsPage() {
     const totalViews = publishedArticles.reduce((sum: number, a: any) => sum + (a.viewCount || 0), 0);
 
     // AI Provider stats
+    const openRouterArticles = articles.filter((a: any) => a.generatedBy === 'openrouter');
+    const legacyAIArticles = articles.filter((a: any) => ['claude', 'gpt4', 'grok', 'gemini'].includes(a.generatedBy));
     const providerStats = {
-        claude: articles.filter((a: any) => a.generatedBy === 'claude').length,
-        gpt4: articles.filter((a: any) => a.generatedBy === 'gpt4').length,
-        grok: articles.filter((a: any) => a.generatedBy === 'grok').length,
+        openrouter: openRouterArticles.length,
+        legacy: legacyAIArticles.length,
         manual: articles.filter((a: any) => a.generatedBy === 'manual').length,
     };
 
@@ -29,27 +30,14 @@ export default async function ContentAnalyticsPage() {
         new Date(a.publishedAt) >= oneWeekAgo
     ).length;
 
-    // AI cost estimation
-    const aiCosts = {
-        claude: providerStats.claude * 0.015,
-        gpt4: providerStats.gpt4 * 0.02,
-        grok: providerStats.grok * 0.01,
-    };
-    const totalAICost = aiCosts.claude + aiCosts.gpt4 + aiCosts.grok;
+    // AI cost estimation. OpenRouter generation is configured to use free models only.
+    const totalAICost = 0;
 
     // Provider performance (avg views per article)
     const providerPerformance = {
-        claude: providerStats.claude > 0
-            ? Math.round(articles.filter((a: any) => a.generatedBy === 'claude')
-                .reduce((sum: number, a: any) => sum + (a.viewCount || 0), 0) / providerStats.claude)
-            : 0,
-        gpt4: providerStats.gpt4 > 0
-            ? Math.round(articles.filter((a: any) => a.generatedBy === 'gpt4')
-                .reduce((sum: number, a: any) => sum + (a.viewCount || 0), 0) / providerStats.gpt4)
-            : 0,
-        grok: providerStats.grok > 0
-            ? Math.round(articles.filter((a: any) => a.generatedBy === 'grok')
-                .reduce((sum: number, a: any) => sum + (a.viewCount || 0), 0) / providerStats.grok)
+        openrouter: providerStats.openrouter > 0
+            ? Math.round(openRouterArticles
+                .reduce((sum: number, a: any) => sum + (a.viewCount || 0), 0) / providerStats.openrouter)
             : 0,
     };
 
@@ -103,7 +91,7 @@ export default async function ContentAnalyticsPage() {
                     </div>
                     <p className="text-3xl font-bold text-white">${totalAICost.toFixed(2)}</p>
                     <p className="text-xs text-slate-500 mt-1">
-                        ${(totalAICost / (providerStats.claude + providerStats.gpt4 + providerStats.grok || 1)).toFixed(3)}/article
+                        OpenRouter free models
                     </p>
                 </div>
             </div>
@@ -112,55 +100,38 @@ export default async function ContentAnalyticsPage() {
             <div className="glass-dark p-8 rounded-2xl">
                 <h2 className="text-2xl font-bold text-white mb-6">AI Provider Performance</h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                     <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-white font-semibold">Claude</span>
-                            <span className="text-purple-400">{providerStats.claude} articles</span>
+                            <span className="text-white font-semibold">OpenRouter Free</span>
+                            <span className="text-cyan-400">{providerStats.openrouter} articles</span>
                         </div>
                         <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                             <div
-                                className="h-full bg-gradient-to-r from-purple-500 to-pink-500"
-                                style={{ width: `${(providerStats.claude / totalArticles) * 100}%` }}
+                                className="h-full bg-gradient-to-r from-cyan-500 to-teal-500"
+                                style={{ width: `${(providerStats.openrouter / totalArticles) * 100}%` }}
                             />
                         </div>
                         <div className="flex justify-between text-sm text-slate-400">
-                            <span>Avg Views: {providerPerformance.claude.toLocaleString()}</span>
-                            <span>Cost: ${aiCosts.claude.toFixed(2)}</span>
+                            <span>Avg Views: {providerPerformance.openrouter.toLocaleString()}</span>
+                            <span>Cost: $0.00</span>
                         </div>
                     </div>
 
                     <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-white font-semibold">GPT-4</span>
-                            <span className="text-green-400">{providerStats.gpt4} articles</span>
+                            <span className="text-white font-semibold">Legacy AI Labels</span>
+                            <span className="text-slate-400">{providerStats.legacy} articles</span>
                         </div>
                         <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                             <div
-                                className="h-full bg-gradient-to-r from-green-500 to-emerald-500"
-                                style={{ width: `${(providerStats.gpt4 / totalArticles) * 100}%` }}
+                                className="h-full bg-gradient-to-r from-slate-500 to-slate-400"
+                                style={{ width: `${(providerStats.legacy / totalArticles) * 100}%` }}
                             />
                         </div>
                         <div className="flex justify-between text-sm text-slate-400">
-                            <span>Avg Views: {providerPerformance.gpt4.toLocaleString()}</span>
-                            <span>Cost: ${aiCosts.gpt4.toFixed(2)}</span>
-                        </div>
-                    </div>
-
-                    <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                            <span className="text-white font-semibold">Grok</span>
-                            <span className="text-blue-400">{providerStats.grok} articles</span>
-                        </div>
-                        <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                            <div
-                                className="h-full bg-gradient-to-r from-blue-500 to-cyan-500"
-                                style={{ width: `${(providerStats.grok / totalArticles) * 100}%` }}
-                            />
-                        </div>
-                        <div className="flex justify-between text-sm text-slate-400">
-                            <span>Avg Views: {providerPerformance.grok.toLocaleString()}</span>
-                            <span>Cost: ${aiCosts.grok.toFixed(2)}</span>
+                            <span>Existing historical articles</span>
+                            <span>Not used for new writing</span>
                         </div>
                     </div>
                 </div>
@@ -172,12 +143,7 @@ export default async function ContentAnalyticsPage() {
                         <div>
                             <p className="text-white font-semibold">Best Performer</p>
                             <p className="text-sm text-slate-300">
-                                {providerPerformance.claude > providerPerformance.gpt4 && providerPerformance.claude > providerPerformance.grok
-                                    ? 'Claude'
-                                    : providerPerformance.gpt4 > providerPerformance.grok
-                                        ? 'GPT-4'
-                                        : 'Grok'
-                                } with {Math.max(providerPerformance.claude, providerPerformance.gpt4, providerPerformance.grok).toLocaleString()} avg views/article
+                                OpenRouter Free with {providerPerformance.openrouter.toLocaleString()} avg views/article
                             </p>
                         </div>
                     </div>

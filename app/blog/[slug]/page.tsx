@@ -3,9 +3,104 @@ import NextImage from 'next/image';
 import { Calendar, Clock, Eye, Facebook, Twitter, Linkedin, ChevronLeft, Share2 } from 'lucide-react';
 import { Metadata } from 'next';
 import StructuredData from '@/components/StructuredData';
-import { generateArticleMetadata, generateArticleSchema, generateBreadcrumbSchema } from '@/lib/metadata';
+import {
+    generateArticleMetadata,
+    generateArticleSchema,
+    generateBreadcrumbSchema,
+    generateEmbeddedVideoSchema,
+    generateFAQSchema,
+} from '@/lib/metadata';
 import { getArticleBySlugAction, getRelatedArticlesAction } from '@/app/actions/blog-actions';
 import AdUnit from '@/components/AdUnit';
+
+function stripMarkdown(content: string): string {
+    return content
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/^#{1,6}\s+/gm, '')
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/https?:\/\/\S+/g, ' ')
+        .replace(/[-*>_`]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function getWordCount(content: string): number {
+    const text = stripMarkdown(content);
+    return text ? text.split(/\s+/).length : 0;
+}
+
+function getReadingTime(content: string): string {
+    const minutes = Math.max(1, Math.ceil(getWordCount(content) / 220));
+    return `${minutes} min read`;
+}
+
+function extractYoutubeVideoIds(content: string): string[] {
+    const ids = new Set<string>();
+    const regex = /https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]+)/g;
+    let match: RegExpExecArray | null;
+
+    while ((match = regex.exec(content)) !== null) {
+        ids.add(match[1]);
+    }
+
+    return Array.from(ids);
+}
+
+function extractFaqs(content: string): { question: string; answer: string }[] {
+    const faqStart = content.search(/^## FAQ\s*$/m);
+    if (faqStart === -1) return [];
+
+    const faqContent = content.slice(faqStart);
+    const matches = Array.from(faqContent.matchAll(/^### (.+?)\n+([\s\S]*?)(?=\n### |\n## |$)/gm));
+
+    return matches
+        .map((match) => ({
+            question: stripMarkdown(match[1]),
+            answer: stripMarkdown(match[2]),
+        }))
+        .filter((faq) => faq.question && faq.answer);
+}
+
+function renderArticleContent(content: string): string {
+    const embeds: string[] = [];
+
+    let html = content.replace(
+        /^\*\*Watch\*\*:\s*https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]+).*$/gm,
+        (_, videoId: string) => {
+            const index = embeds.length;
+            embeds.push(`
+                <div class="my-8 aspect-video overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-black shadow-xl">
+                    <iframe
+                        src="https://www.youtube.com/embed/${videoId}"
+                        title="YouTube video player"
+                        class="h-full w-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            `);
+            return `YOUTUBE_EMBED_${index}`;
+        }
+    );
+
+    html = html
+        .replace(/^# (.+)$/gm, '<h2 class="text-3xl font-black text-gray-900 dark:text-white mt-12 mb-4">$1</h2>')
+        .replace(/^## (.+)$/gm, '<h2 class="text-3xl font-black text-gray-900 dark:text-white mt-12 mb-4">$1</h2>')
+        .replace(/^### (.+)$/gm, '<h3 class="text-2xl font-black text-gray-900 dark:text-white mt-8 mb-3">$1</h3>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)/g, '<a href="$2" class="font-bold text-blue-600 dark:text-blue-400 underline decoration-blue-500/30 underline-offset-4 hover:decoration-blue-500">$1</a>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-blue-600 bg-blue-500/5 p-6 rounded-2xl italic">"$1"</blockquote>')
+        .replace(/^- (.+)$/gm, '<li class="ml-6 flex items-center gap-2 mb-2 font-medium text-gray-600 dark:text-white/70"><span class="w-2 h-2 rounded-full bg-blue-600"></span>$1</li>')
+        .replace(/\n\n/g, '</p><p class="mb-4">')
+        .replace(/^(.+)$/gm, '<p class="mb-4">$1</p>');
+
+    embeds.forEach((embed, index) => {
+        html = html.replace(`<p class="mb-4">YOUTUBE_EMBED_${index}</p>`, embed);
+    });
+
+    return html;
+}
 
 // Generate metadata for SEO
 export async function generateMetadata({
@@ -30,6 +125,7 @@ export async function generateMetadata({
         slug,
         publishedAt: article.publishedAt,
         imageUrl: article.featuredImage,
+        tags: article.tags || article.keywords,
     });
 }
 
@@ -51,6 +147,11 @@ export default async function BlogArticlePage({
     }
 
     const relatedArticles = await getRelatedArticlesAction(article.category, slug);
+    const cleanDescription = stripMarkdown(article.metaDescription || article.excerpt || article.content).slice(0, 180);
+    const wordCount = getWordCount(article.content);
+    const readTime = getReadingTime(article.content);
+    const faqs = extractFaqs(article.content);
+    const youtubeVideoIds = extractYoutubeVideoIds(article.content);
 
     return (
         <div className="relative min-h-screen pb-20">
@@ -58,12 +159,28 @@ export default async function BlogArticlePage({
             <StructuredData
                 data={generateArticleSchema({
                     title: article.title,
-                    description: article.content.substring(0, 150),
+                    description: cleanDescription,
                     slug: article.slug,
                     publishedAt: article.publishedAt,
+                    modifiedAt: article.updatedAt,
                     imageUrl: article.featuredImage,
+                    authorName: article.author,
+                    category: article.category,
+                    keywords: article.tags || article.keywords,
+                    wordCount,
                 })}
             />
+            {faqs.length > 0 && <StructuredData data={generateFAQSchema(faqs)} />}
+            {youtubeVideoIds.slice(0, 10).map((videoId, index) => (
+                <StructuredData
+                    key={videoId}
+                    data={generateEmbeddedVideoSchema({
+                        videoId,
+                        name: `${article.title} - video source ${index + 1}`,
+                        description: cleanDescription,
+                    })}
+                />
+            ))}
             <StructuredData
                 data={generateBreadcrumbSchema([
                     { name: 'Home', item: '/' },
@@ -118,7 +235,7 @@ export default async function BlogArticlePage({
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <Clock className="w-4 h-4 text-purple-500" />
-                                        {article.readTime}
+                                        {readTime}
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <Eye className="w-4 h-4 text-emerald-500" />
@@ -143,15 +260,7 @@ export default async function BlogArticlePage({
                             <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-headings:tracking-tight prose-p:text-gray-600 dark:prose-p:text-white/70 prose-p:leading-relaxed prose-strong:text-gray-900 dark:prose-strong:text-white prose-blockquote:border-blue-600 prose-blockquote:bg-blue-600/5 prose-blockquote:p-6 prose-blockquote:rounded-2xl">
                                 <div
                                     dangerouslySetInnerHTML={{
-                                        __html: article.content
-                                            .replace(/^# (.+)$/gm, '<h1 class="text-4xl font-black text-gray-900 dark:text-white mb-6">$1</h1>')
-                                            .replace(/^## (.+)$/gm, '<h2 class="text-3xl font-black text-gray-900 dark:text-white mt-12 mb-4">$1</h2>')
-                                            .replace(/^### (.+)$/gm, '<h3 class="text-2xl font-black text-gray-900 dark:text-white mt-8 mb-3">$1</h3>')
-                                            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                                            .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-blue-600 bg-blue-500/5 p-6 rounded-2xl italic">"$1"</blockquote>')
-                                            .replace(/^- (.+)$/gm, '<li class="ml-6 flex items-center gap-2 mb-2 font-medium text-gray-600 dark:text-white/70"><span class="w-2 h-2 rounded-full bg-blue-600"></span>$1</li>')
-                                            .replace(/\n\n/g, '</p><p class="mb-4">')
-                                            .replace(/^(.+)$/gm, '<p class="mb-4">$1</p>'),
+                                        __html: renderArticleContent(article.content),
                                     }}
                                 />
                             </div>

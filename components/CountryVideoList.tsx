@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import VideoCard from '@/components/VideoCard';
 import CategoryBar from '@/components/CategoryBar';
 import AdUnit from '@/components/AdUnit';
@@ -9,13 +9,31 @@ import { Loader2, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface CountryVideoListProps {
-    initialVideos: any[];
+    initialVideos: CountryVideo[];
     countryCode: string;
     initialCategory?: string;
 }
 
+type CountryVideo = {
+    id?: string | { videoId: string };
+    channelAvatar?: string | null;
+    snippet?: {
+        title?: string;
+        channelTitle?: string;
+        thumbnails?: {
+            high?: { url?: string };
+            medium?: { url?: string };
+            default?: { url?: string };
+        };
+        publishedAt?: string;
+    };
+    statistics?: {
+        viewCount?: string;
+    };
+};
+
 export default function CountryVideoList({ initialVideos, countryCode, initialCategory = '0' }: CountryVideoListProps) {
-    const [videos, setVideos] = useState<any[]>(initialVideos);
+    const [videos, setVideos] = useState<CountryVideo[]>(initialVideos);
     const [category, setCategory] = useState(initialCategory);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -34,7 +52,7 @@ export default function CountryVideoList({ initialVideos, countryCode, initialCa
             } else {
                 setVideos(fetchedVideos || []);
             }
-        } catch (err) {
+        } catch {
             setError('Failed to load videos for this category');
         } finally {
             setLoading(false);
@@ -77,8 +95,11 @@ export default function CountryVideoList({ initialVideos, countryCode, initialCa
                         transition={{ duration: 0.5 }}
                         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-10 gap-x-6 px-4 md:px-0"
                     >
-                        {videos?.map((video: any, index: number) => (
-                            <>
+                        {videos?.map((video, index) => {
+                            const videoKey = typeof video.id === 'string' ? video.id : video.id?.videoId || `${countryCode}-${category}-${index}`;
+
+                            return (
+                            <Fragment key={videoKey}>
                                 {/* Insert Ad after 4th item (index 3) */}
                                 {index === 4 && (
                                     <div className="col-span-full py-6">
@@ -86,13 +107,14 @@ export default function CountryVideoList({ initialVideos, countryCode, initialCa
                                     </div>
                                 )}
                                 <VideoCard
-                                    key={video.id}
+                                    key={videoKey}
                                     video={video}
                                     rank={index + 1}
                                     region={countryCode}
                                 />
-                            </>
-                        ))}
+                            </Fragment>
+                            );
+                        })}
                     </motion.div>
                 )}
 

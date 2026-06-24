@@ -1,20 +1,28 @@
 'use server';
 
-import { generateArticleWithClaude } from '@/lib/ai/anthropic';
-import { generateArticleWithGPT4 } from '@/lib/ai/openai';
-import { generateArticleWithGemini } from '@/lib/ai/gemini';
-import { generateArticleWithGrok as generateArticleWithGrokOpenRouter } from '@/lib/ai/openrouter';
+import { generateArticleWithOpenRouter } from '@/lib/ai/openrouter';
 import { getTrendingVideosAction } from './video-actions';
 import dbConnect from '@/lib/db/mongodb';
 import Article from '@/models/Article';
 import { revalidatePath } from 'next/cache';
 
 export interface GenerateArticleParams {
-    provider: 'claude' | 'gpt4' | 'grok' | 'gemini' | 'openrouter';
+    provider?: 'openrouter';
     template: 'top10' | 'category' | 'breakdown';
     region: string;
     category?: string;
     videoCount: number;
+}
+
+function createSlug(title: string): string {
+    return title
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '') || 'trendzworld-article';
 }
 
 export async function generateArticleAction(params: GenerateArticleParams) {
@@ -53,87 +61,48 @@ export async function generateArticleAction(params: GenerateArticleParams) {
             viewCount: parseInt(v.statistics?.viewCount || '0'),
             videoId: typeof v.id === 'string' ? v.id : v.id?.videoId || ''
         }));
+
+        if (videoData.length < 5) {
+            return {
+                article: null,
+                error: `Not enough source videos to generate a controlled article. Need at least 5, got ${videoData.length}.`
+            };
+        }
+
         console.log(`✅ Step 3 Complete: Prepared ${videoData.length} videos`);
         console.log('   Sample video data:', videoData[0]);
 
-        // 3. Generate article with selected AI provider
-        console.log(`🤖 Step 4: Generating article with AI provider: ${params.provider}`);
+        // 3. Generate article with OpenRouter free models
+        console.log('🤖 Step 4: Generating article with OpenRouter free models');
         let generatedContent;
-        let generatedBy: 'claude' | 'gpt4' | 'grok' | 'gemini' | 'openrouter';
+        const generatedBy: 'openrouter' = 'openrouter';
 
         try {
-            switch (params.provider) {
-                case 'claude':
-                    console.log('   Using Claude 3.5 Sonnet...');
-                    generatedContent = await generateArticleWithClaude({
-                        videos: videoData,
-                        template: params.template,
-                        categoryName: params.category
-                    });
-                    generatedBy = 'claude';
-                    break;
-                case 'gpt4':
-                    console.log('   Using GPT-4o...');
-                    generatedContent = await generateArticleWithGPT4({
-                        videos: videoData,
-                        template: params.template,
-                        categoryName: params.category
-                    });
-                    generatedBy = 'gpt4';
-                    break;
-                case 'grok':
-                    console.log('   Using Grok (old implementation)...');
-                    generatedContent = await generateArticleWithGrokOpenRouter({
-                        videos: videoData,
-                        template: params.template,
-                        categoryName: params.category
-                    });
-                    generatedBy = 'grok';
-                    break;
-                case 'gemini':
-                    console.log('   Using Google Gemini 1.5 Pro...');
-                    generatedContent = await generateArticleWithGemini({
-                        videos: videoData,
-                        template: params.template,
-                        categoryName: params.category
-                    });
-                    generatedBy = 'gemini';
-                    break;
-                case 'openrouter':
-                    console.log('   Using Grok via OpenRouter...');
-                    generatedContent = await generateArticleWithGrokOpenRouter({
-                        videos: videoData,
-                        template: params.template,
-                        categoryName: params.category
-                    });
-                    generatedBy = 'openrouter';
-                    break;
-                default:
-                    console.error('❌ Invalid AI provider:', params.provider);
-                    return { article: null, error: 'Invalid AI provider' };
-            }
+            generatedContent = await generateArticleWithOpenRouter({
+                videos: videoData,
+                template: params.template,
+                categoryName: params.category
+            });
 
             console.log('✅ Step 4 Complete: AI generation successful');
             console.log('   Generated title:', generatedContent.title);
+            console.log('   OpenRouter model:', generatedContent.modelUsed);
             console.log('   Content length:', generatedContent.content?.length, 'chars');
             console.log('   Has excerpt:', !!generatedContent.excerpt);
         } catch (aiError: any) {
             console.error('❌ Step 4 FAILED: AI generation error');
-            console.error('   Provider:', params.provider);
+            console.error('   Provider: openrouter');
             console.error('   Error message:', aiError.message);
             console.error('   Error stack:', aiError.stack);
             return {
                 article: null,
-                error: `AI generation failed (${params.provider}): ${aiError.message}`
+                error: `AI generation failed (openrouter): ${aiError.message}`
             };
         }
 
         // 4. Generate slug from title
         console.log('🔗 Step 5: Generating slug from title...');
-        const slug = generatedContent.title
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)/g, '');
+        const slug = createSlug(generatedContent.title);
         console.log(`✅ Step 5 Complete: Slug generated - ${slug}`);
 
         // 5. Create article in database
@@ -156,6 +125,7 @@ export async function generateArticleAction(params: GenerateArticleParams) {
                 category: params.category || 'Trending',
                 tags: generatedContent.keywords || [],
                 generatedBy,
+                aiModel: generatedContent.modelUsed,
                 relatedVideos: videoData.map(v => v.videoId),
                 status: 'draft',
                 // Use thumbnail from top 1 trending video with fallback
@@ -177,6 +147,7 @@ export async function generateArticleAction(params: GenerateArticleParams) {
                     content: article.content,
                     excerpt: article.excerpt,
                     generatedBy: article.generatedBy,
+                    aiModel: article.aiModel,
                     status: article.status
                 },
                 error: null

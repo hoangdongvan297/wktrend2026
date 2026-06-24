@@ -4,9 +4,13 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import { defaultMetadata, generateOrganizationSchema } from "@/lib/metadata";
+import { defaultMetadata, generateOrganizationSchema, generateWebSiteSchema } from "@/lib/metadata";
 import StructuredData from "@/components/StructuredData";
 import AdSenseScript from "@/components/AdSenseScript";
+
+const fallbackGoogleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID || 'G-JRHZLFN2JF';
+const fallbackGoogleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'Rk7vB35wXREm2jgF3pX_lM1LxFumDNccWxQPYlQMzjk';
+const fallbackBingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || 'E8EA8D9CD0E9BC85025C961D83F9243D';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -55,9 +59,11 @@ export default async function RootLayout({
   const socialSettings = await getSettingsGroup('social');
 
   // SEO & Scripts
-  const gaId = await getSetting('google_analytics_id', '');
-  const verificationCode = await getSetting('google_site_verification', '');
+  const gaId = await getSetting('google_analytics_id', fallbackGoogleAnalyticsId) || fallbackGoogleAnalyticsId;
+  const verificationCode = await getSetting('google_site_verification', fallbackGoogleVerification) || fallbackGoogleVerification;
+  const bingVerificationCode = await getSetting('bing_site_verification', fallbackBingVerification) || fallbackBingVerification;
   const customHeadScripts = await getSetting('custom_head_scripts', '');
+  const adsensePublisherId = await getSetting('adsense_publisher_id', '');
 
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
@@ -69,6 +75,11 @@ export default async function RootLayout({
         {/* Google Site Verification */}
         {verificationCode && (
           <meta name="google-site-verification" content={verificationCode} />
+        )}
+
+        {/* Bing Site Verification */}
+        {bingVerificationCode && (
+          <meta name="msvalidate.01" content={bingVerificationCode} />
         )}
 
         {/* Google Analytics */}
@@ -87,7 +98,7 @@ export default async function RootLayout({
             />
           </>
         )}
-        <AdSenseScript />
+        <AdSenseScript publisherId={adsensePublisherId} />
       </head>
       <body className="antialiased" suppressHydrationWarning>
         {/* Custom Site Scripts (Injected here to avoid head hydration errors) */}
@@ -95,6 +106,7 @@ export default async function RootLayout({
           <div style={{ display: 'none' }} dangerouslySetInnerHTML={{ __html: customHeadScripts }} />
         )}
         <StructuredData data={generateOrganizationSchema()} />
+        <StructuredData data={generateWebSiteSchema()} />
         <Header menuItems={headerMenu} title={siteTitle} tagline={siteTagline} />
         <main>{children}</main>
         <Footer menus={footerMenus} socials={socialSettings} title={siteTitle} tagline={siteTagline} />

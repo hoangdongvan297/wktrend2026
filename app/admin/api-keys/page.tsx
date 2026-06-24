@@ -7,6 +7,7 @@ interface APIKey {
     _id: string;
     name: string;
     key: string;
+    provider: 'youtube' | 'openrouter' | 'tiktok' | 'spotify' | 'rapidapi' | 'apple-music';
     quotaUsed: number;
     quotaLimit: number;
     status: 'active' | 'warning' | 'exhausted';
@@ -113,8 +114,7 @@ export default function APIKeysPage() {
             case 'tiktok': return '🎵';
             case 'spotify': return '🎧';
             case 'rapidapi': return '🚀';
-            case 'openai': return '🤖';
-            case 'anthropic': return '🧠';
+            case 'openrouter': return '🤖';
             case 'apple-music': return '🍎';
             default: return <Key className="w-6 h-6" />;
         }
@@ -197,14 +197,14 @@ export default function APIKeysPage() {
                                             {typeof getProviderIcon(apiKey.status) === 'string' ? (
                                                 <span className="text-2xl">{getProviderIcon(apiKey.status)}</span> // Fallback if provider field missing
                                             ) : (
-                                                getProviderIcon((apiKey as any).provider || 'youtube')
+                                                getProviderIcon(apiKey.provider || 'youtube')
                                             )}
                                         </div>
                                         <div className="overflow-hidden">
                                             <h3 className="font-semibold text-white truncate">
                                                 {apiKey.name}
                                                 <span className="ml-2 text-xs bg-white/10 px-2 py-0.5 rounded text-slate-300">
-                                                    {(apiKey as any).provider || 'youtube'}
+                                                    {apiKey.provider || 'youtube'}
                                                 </span>
                                             </h3>
                                             <p className="text-slate-500 text-sm font-mono truncate">
@@ -289,14 +289,12 @@ export default function APIKeysPage() {
                                     onChange={(e) => setSelectedProvider(e.target.value)}
                                     className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-neon-blue"
                                 >
-                                    <option value="youtube">YouTube Data API</option>
-                                    <option value="tiktok">TikTok API</option>
-                                    <option value="spotify">Spotify API</option>
-                                    <option value="rapidapi">RapidAPI (General)</option>
-                                    <option value="apple-music">Apple Music API</option>
-                                    <option value="openai">OpenAI API</option>
-                                    <option value="anthropic">Anthropic API</option>
-                                    <option value="xai">xAI API</option>
+                                    <option value="youtube" className="bg-slate-900 text-white">YouTube Data API</option>
+                                    <option value="tiktok" className="bg-slate-900 text-white">TikTok API</option>
+                                    <option value="spotify" className="bg-slate-900 text-white">Spotify API</option>
+                                    <option value="rapidapi" className="bg-slate-900 text-white">RapidAPI (General)</option>
+                                    <option value="apple-music" className="bg-slate-900 text-white">Apple Music API</option>
+                                    <option value="openrouter" className="bg-slate-900 text-white">OpenRouter (Free Models)</option>
                                 </select>
                             </div>
 

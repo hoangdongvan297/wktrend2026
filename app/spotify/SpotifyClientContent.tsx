@@ -3,7 +3,7 @@
 import { useState, useEffect, Fragment } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Music2, Play, Disc, TrendingUp, Globe, BarChart2 } from 'lucide-react';
+import { Music2, Play, TrendingUp, Globe, BarChart2 } from 'lucide-react';
 import { getSpotifyRankingsAction, type SpotifyTrack } from '@/app/actions/spotify-actions';
 import AdUnit from '@/components/AdUnit';
 
@@ -155,6 +155,7 @@ export default function SpotifyClientContent() {
                                                     alt={track.name}
                                                     fill
                                                     className="object-cover"
+                                                    sizes="56px"
                                                 />
                                             </div>
                                             <div className="min-w-0">

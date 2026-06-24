@@ -180,9 +180,7 @@ nano .env.production
 - `ADMIN_USERNAME` - Your admin username
 - `ADMIN_PASSWORD` - Strong password
 - `YOUTUBE_API_KEY_1` - Your YouTube API key
-- `OPENAI_API_KEY` - Your OpenAI API key
-- `ANTHROPIC_API_KEY` - Your Anthropic API key
-- `XAI_API_KEY` - Your xAI API key
+- `OPENROUTER_API_KEY` - Your OpenRouter API key for free AI model fallback
 - `NEXT_PUBLIC_SITE_URL` - Your domain (https://wktrend.com)
 
 ### Install Dependencies

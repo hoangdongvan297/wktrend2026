@@ -1,30 +1,55 @@
 'use server';
 
 import dbConnect from '@/lib/db/mongodb';
-import Article, { IArticle } from '@/models/Article';
-import { unstable_cache } from 'next/cache';
+import Article from '@/models/Article';
+
+type LeanArticle = {
+    _id: { toString(): string };
+    title?: string;
+    slug?: string;
+    excerpt?: string;
+    featuredImage?: string;
+    category?: string;
+    publishedAt?: Date;
+    updatedAt?: Date;
+    viewCount?: number;
+    content?: string;
+    author?: string;
+    metaTitle?: string;
+    metaDescription?: string;
+    keywords?: string[];
+    relatedVideos?: string[];
+    tags?: string[];
+    status?: string;
+    generatedBy?: string;
+    aiModel?: string;
+    scheduledFor?: Date;
+};
 
 // Helper to serialize Mongoose document
-function serializeArticle(doc: any) {
+function serializeArticle(doc: LeanArticle) {
     return {
         id: doc._id.toString(),
-        title: doc.title,
-        slug: doc.slug,
-        excerpt: doc.excerpt,
-        featuredImage: doc.featuredImage,
-        category: doc.category,
+        title: doc.title || '',
+        slug: doc.slug || '',
+        excerpt: doc.excerpt || '',
+        featuredImage: doc.featuredImage || '/placeholder.svg',
+        category: doc.category || 'Trending',
         publishedAt: doc.publishedAt ? doc.publishedAt.toISOString() : new Date().toISOString(),
+        updatedAt: doc.updatedAt ? doc.updatedAt.toISOString() : new Date().toISOString(),
         readTime: '5 min read',
         views: doc.viewCount || 0,
         viewCount: doc.viewCount || 0, // Add viewCount field
-        content: doc.content,
-        author: doc.author,
-        metaTitle: doc.metaTitle,
-        metaDescription: doc.metaDescription,
-        relatedVideos: doc.relatedVideos,
-        tags: doc.tags,
+        content: doc.content || '',
+        author: doc.author || 'TrendzWorld Team',
+        metaTitle: doc.metaTitle || doc.title || '',
+        metaDescription: doc.metaDescription || doc.excerpt || '',
+        keywords: doc.keywords || [],
+        relatedVideos: doc.relatedVideos || [],
+        tags: doc.tags || [],
         status: doc.status || 'draft', // Add status field
         generatedBy: doc.generatedBy || 'manual', // Add generatedBy field
+        aiModel: doc.aiModel,
         scheduledFor: doc.scheduledFor, // Add scheduledFor field
     };
 }
@@ -33,7 +58,7 @@ function serializeArticle(doc: any) {
 async function fetchArticles(limit: number, category?: string) {
     try {
         await dbConnect();
-        const query: any = { status: 'published' };
+        const query: Record<string, unknown> = { status: 'published' };
         if (category && category !== 'All') {
             query.category = category;
         }
@@ -49,17 +74,13 @@ async function fetchArticles(limit: number, category?: string) {
 }
 
 export async function getArticlesAction(limit: number = 10, category?: string) {
-    return unstable_cache(
-        async () => fetchArticles(limit, category),
-        ['blog-articles-v2', limit.toString(), category || 'All'],
-        { revalidate: 3600, tags: ['articles'] }
-    )();
+    return fetchArticles(limit, category);
 }
 
 export const getAdminArticlesAction = async (limit: number = 100, status: string = 'all') => {
     try {
         await dbConnect();
-        const query: any = {};
+        const query: Record<string, unknown> = {};
         if (status !== 'all') {
             query.status = status;
         }

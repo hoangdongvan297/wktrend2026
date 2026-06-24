@@ -1,4 +1,3 @@
-import { generateArticleWithGPT4 } from './openai';
 import { getTrendingVideosAction } from '@/app/actions/video-actions';
 import dbConnect from '@/lib/db/mongodb';
 import Article from '@/models/Article';
@@ -13,7 +12,7 @@ export interface TopicSuggestion {
     topic: string;
     reason: string;
     trendingScore: number;
-    suggestedProvider: 'claude' | 'gpt4' | 'grok';
+    suggestedProvider: 'openrouter';
     region: string;
     category?: string;
 }
@@ -25,6 +24,12 @@ export interface SEOOptimization {
     readabilityScore: number;
     improvements: string[];
 }
+
+type TrendingVideoResult = {
+    snippet?: {
+        title?: string;
+    };
+};
 
 /**
  * Suggest article topics based on trending data and content gaps
@@ -53,7 +58,7 @@ export async function suggestArticleTopics(limit: number = 5): Promise<TopicSugg
 
             // Analyze top 5 videos
             const topVideos = videos.slice(0, 5);
-            const videoTitles = topVideos.map((v: any) => v.snippet?.title || '').join(', ');
+            const videoTitles = (topVideos as TrendingVideoResult[]).map((v) => v.snippet?.title || '').join(', ');
 
             // Check if we already have similar content
             const hasSimilarContent = recentTopics.some(topic =>
@@ -66,7 +71,7 @@ export async function suggestArticleTopics(limit: number = 5): Promise<TopicSugg
                     topic: `Top Trending Videos in ${region} Right Now`,
                     reason: `High engagement in ${region}, no recent coverage`,
                     trendingScore: 85 + Math.floor(Math.random() * 15),
-                    suggestedProvider: 'claude',
+                    suggestedProvider: 'openrouter',
                     region,
                     category: undefined
                 });
@@ -102,45 +107,41 @@ export async function optimizeSEO(article: {
             206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words)
         ));
 
-        // Generate SEO suggestions using GPT-4
-        const prompt = `Analyze this article for SEO optimization:
-
-Title: ${article.title}
-Content Length: ${words} words
-Current Meta: ${article.metaDescription || 'None'}
-Current Keywords: ${article.keywords?.join(', ') || 'None'}
-
-Provide SEO improvements in JSON format:
-{
-  "titleSuggestions": ["alternative title 1", "alternative title 2", "alternative title 3"],
-  "metaDescriptionSuggestions": ["meta 1", "meta 2"],
-  "keywordSuggestions": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5"],
-  "improvements": ["improvement 1", "improvement 2", "improvement 3"]
-}`;
-
-        const response = await fetch('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
-            },
-            body: JSON.stringify({
-                model: 'gpt-4o-mini',
-                messages: [
-                    { role: 'system', content: 'You are an SEO expert. Provide concise, actionable SEO advice.' },
-                    { role: 'user', content: prompt }
-                ],
-                temperature: 0.7,
-                max_tokens: 800,
-                response_format: { type: 'json_object' }
-            })
-        });
-
-        const data = await response.json();
-        const suggestions = JSON.parse(data.choices[0].message.content);
+        const baseTitle = article.title.replace(/\s+/g, ' ').trim();
+        const hasFAQ = /##\s+FAQ/i.test(article.content);
+        const hasKeyTakeaways = /##\s+Key Takeaways/i.test(article.content);
+        const hasMethodology = /##\s+Editorial Methodology/i.test(article.content);
+        const hasYoutubeEmbeds = /youtube\.com\/watch\?v=/i.test(article.content);
+        const hasInternalLinks = /\]\(\/(velocity|youtube-music|blog|trending|)\)/i.test(article.content);
+        const currentKeywords = article.keywords?.filter(Boolean) || [];
+        const fallbackKeywords = baseTitle
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '')
+            .split(/\s+/)
+            .filter(word => word.length > 3)
+            .slice(0, 5);
 
         return {
-            ...suggestions,
+            titleSuggestions: [
+                baseTitle,
+                `${baseTitle}: Latest Trends and Analysis`,
+                `${baseTitle} - What to Know Today`
+            ],
+            metaDescriptionSuggestions: [
+                article.metaDescription || `${baseTitle}. Read the latest trend summary, context, and key takeaways.`,
+                `Explore ${baseTitle.toLowerCase()} with concise highlights, trend context, and useful analysis.`
+            ],
+            keywordSuggestions: [...new Set([...currentKeywords, ...fallbackKeywords, 'trending videos', 'viral content'])].slice(0, 8),
+            improvements: [
+                'Keep the meta description between 150 and 160 characters.',
+                'Use the main keyword in the title, first paragraph, and one heading.',
+                'Add concise headings and short paragraphs for scanability.',
+                hasKeyTakeaways ? 'Key Takeaways section is present for snippet and AI answer extraction.' : 'Add a ## Key Takeaways section with 4-6 direct-answer bullets.',
+                hasMethodology ? 'Editorial Methodology is present for trust and E-E-A-T context.' : 'Add a ## Editorial Methodology section explaining source data, ranking logic, and update cadence.',
+                hasFAQ ? 'FAQ section is present and can support FAQPage structured data.' : 'Add a ## FAQ section with question-style H3 headings and concise answers.',
+                hasYoutubeEmbeds ? 'YouTube source URLs are present for embedded video rendering and VideoObject schema.' : 'Add **Watch** lines for source videos so the page can render embeds and video schema.',
+                hasInternalLinks ? 'Internal links are present for topical discovery.' : 'Add natural internal links to /velocity, /youtube-music, /blog, or relevant /trending pages.'
+            ],
             readabilityScore: Math.round(readabilityScore)
         };
     } catch (error) {
